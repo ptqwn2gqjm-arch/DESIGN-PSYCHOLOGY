@@ -1,0 +1,4017 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>當設計成為語言</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@300;400&display=swap" rel="stylesheet">
+<style>
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #F4EFE6;
+  color: #1a1510;
+  font-family: sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.page {
+  width: 100vw;
+  min-height: 100vh;
+  padding: 72px 10vw;
+  border-bottom: 1px solid #D8D0C4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 56px;
+}
+
+.page.dark {
+  background: #0a0a0a;
+  color: #e8e2d8;
+  border-bottom-color: #1a1a1a;
+}
+.page.dark h1,
+.page.dark h2,
+.page.dark h3 { color: #fff; }
+.page.dark p { color: #888; }
+.page.dark .label { color: #555; }
+.page.dark .page-num { color: #444; }
+.page.dark blockquote { color: #bbb; border-left-color: #2650f0; }
+.page.dark .tag { border-color: #333; color: #666; }
+.page.dark .tl-item { border-bottom-color: #222; }
+.page.dark .layer-item { border-bottom-color: #222; }
+.page.dark .grid-2,
+.page.dark .grid-3,
+.page.dark .grid-4 { background: #1a1a1a; }
+.page.dark .grid-cell { background: #0a0a0a; }
+.page.dark .img-placeholder { background: #1a1a1a; border-color: #333; color: #444; }
+
+.page.light-gray { background: #EDEAE0; }
+
+.page-num { font-size: 11px; color: #bbb; letter-spacing: 3px; }
+.page.dark .page-num { color: #444; }
+
+.label { font-size: 11px; color: #9a9088; letter-spacing: 4px; }
+
+h1 { font-size: clamp(48px, 7vw, 100px); line-height: .92; font-weight: 900; letter-spacing: -.02em; color: #1a1510; }
+h2 { font-size: clamp(28px, 4vw, 56px); line-height: .96; font-weight: 900; letter-spacing: -.01em; color: #1a1510; }
+h3 { font-size: clamp(16px, 1.8vw, 24px); font-weight: 700; color: #1a1510; }
+
+p { font-size: 15px; color: #6a6058; max-width: 640px; line-height: 1.75; }
+
+.blue { color: #2650f0; }
+
+blockquote {
+  font-size: clamp(16px, 1.8vw, 21px);
+  color: #3a3028;
+  border-left: 3px solid #2650f0;
+  padding-left: 28px;
+  max-width: 820px;
+  line-height: 1.8;
+}
+
+.cols { display: flex; gap: 8vw; align-items: flex-start; }
+.col { flex: 1; display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+
+.img-placeholder {
+  background: #E4DDD0;
+  border: 1px solid #C8C0B4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #9a9088;
+  font-family: monospace;
+  text-align: center;
+  line-height: 1.9;
+}
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { font-size: 11px; padding: 5px 14px; border: 1px solid #C8C0B4; color: #8a8078; letter-spacing: 1px; }
+
+.tl-item { display: flex; gap: 40px; padding: 24px 0; border-bottom: 1px solid #D8D0C4; align-items: baseline; }
+.tl-year { font-size: 26px; font-weight: 900; color: #2650f0; min-width: 90px; line-height: 1; }
+.tl-desc { font-size: 15px; color: #6a6058; line-height: 1.6; }
+
+.layer-item { display: flex; gap: 24px; padding: 24px 0; border-bottom: 1px solid #D8D0C4; align-items: flex-start; }
+.layer-num { font-size: 32px; font-weight: 900; color: #D8D0C4; min-width: 32px; line-height: 1; }
+.layer-text { font-size: 15px; color: #6a6058; line-height: 1.65; }
+.layer-text strong { color: #1a1510; font-weight: 700; }
+
+.stat-num { font-size: clamp(60px, 9vw, 110px); font-weight: 900; color: #2650f0; line-height: 1; }
+.stat-label { font-size: 13px; color: #9a9088; margin-top: 10px; line-height: 1.5; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #D8D0C4; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: #D8D0C4; }
+.grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 1px; background: #D8D0C4; }
+.grid-cell { background: #F4EFE6; padding: 32px 28px; display: flex; flex-direction: column; gap: 10px; }
+.page.light-gray .grid-cell { background: #EDEAE0; }
+
+.tw-block { border-left: 3px solid #2650f0; padding-left: 24px; display: flex; flex-direction: column; gap: 10px; }
+
+.marquee-placeholder { font-size: 11px; color: #555; letter-spacing: 4px; padding: 16px 0; border-top: 1px solid #333; }
+
+.cite { font-size: 10px; color: #9a9088; letter-spacing: .5px; margin-top: 5px; line-height: 1.5; }
+.page.dark .cite { color: rgba(255,255,255,.28); }
+.cite::before { content: "▸ "; }
+
+</style>
+
+<style id="p05-css">
+#p05 { color: #e8e2d8; }
+#p05 h2 { color: #fff; }
+#p05 h3 { color: #fff; }
+#p05 p { color: rgba(255,255,255,.7); }
+#p05 .label { color: rgba(255,255,255,.45); }
+#p05 .page-num { color: rgba(255,255,255,.3); }
+#p05 .tl-year { color: #2650f0; }
+#p05 .tl-desc { color: rgba(255,255,255,.65); }
+#p05 .tl-item { border-bottom-color: rgba(255,255,255,.12); }
+#p05 .tw-block { border-left-color: #2650f0; }
+#p05 .tw-block p { color: rgba(255,255,255,.65); }
+</style>
+
+
+
+
+<style id="grain-css">
+:root {
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+.page:not(.dark) {
+  background-color: #F4EFE6;
+  background-image: var(--noise);
+  background-blend-mode: multiply;
+  background-size: 250px 250px;
+}
+.page.light-gray {
+  background-color: #EDEAE0;
+}
+/* 格子背景比頁面稍深，製造層次感而非亮塊 */
+.page:not(.dark) .grid-cell {
+  background-color: #E8E2D6 !important;
+  background-image: var(--noise);
+  background-blend-mode: multiply;
+  background-size: 250px 250px;
+}
+.page.light-gray .grid-cell {
+  background-color: #E2DDD4 !important;
+  background-image: var(--noise);
+  background-blend-mode: multiply;
+  background-size: 250px 250px;
+}
+/* 文字可讀性 */
+.page:not(.dark) p { color: #4a4038; }
+.page:not(.dark) h2 { color: #111; }
+.page:not(.dark) h3 { color: #1a1510; }
+.page:not(.dark) .label { color: #7a7068; }
+.page:not(.dark) .tl-desc { color: #4a4038; }
+.page:not(.dark) .layer-text { color: #4a4038; }
+
+</style>
+</head>
+<body>
+
+
+<!-- P01 — 封面 -->
+<section class="page dark" id="p01" style="justify-content:space-between;background-image:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.72)),url('p01-bg.jpg');background-size:cover;background-position:center;">
+  <div class="page-num">01 / 08</div>
+  <div class="label">// DESIGN · PSYCHOLOGY · 設計心理學</div>
+  <h1>當設計 <span class="blue">成為語言</span></h1>
+  <div>
+    <p>音樂專輯封面的設計心理學</p>
+    <div class="label" style="margin-top: 16px;">2026 · 8 CHAPTERS</div>
+  </div>
+
+      <div style="display:flex;gap:40px;align-items:center;">
+        <div style="text-align:center;">
+          <div style="font-size:11px;color:rgba(255,255,255,0.35);letter-spacing:2px;margin-bottom:4px;">G7 · 33 · D12371406</div>
+          <div style="font-size:14px;font-weight:600;color:rgba(255,255,255,0.8);letter-spacing:3px;">蘇　靖</div>
+        </div>
+        <div style="width:1px;height:32px;background:rgba(38,80,240,0.5);"></div>
+        <div style="text-align:center;">
+          <div style="font-size:11px;color:rgba(255,255,255,0.35);letter-spacing:2px;margin-bottom:4px;">G7 · 15 · D12370506</div>
+          <div style="font-size:14px;font-weight:600;color:rgba(255,255,255,0.8);letter-spacing:3px;">周莉蓉</div>
+        </div>
+      </div>
+</section>
+
+
+<!-- P02 — 引言 + 數據 -->
+<section class="page dark" id="p02" style="background-image:linear-gradient(rgba(0,0,0,.88),rgba(0,0,0,.88)),url('p02-bg.jpg');background-size:cover;background-position:center top;">
+  <div class="page-num" style="color:rgba(255,255,255,0.3);">02 / 08</div>
+
+  <div class="cols" style="align-items:stretch;gap:8vw;flex:1;">
+
+    <!-- 左：引言 -->
+    <div class="col" style="gap:32px;justify-content:center;">
+      <div style="width:48px;height:3px;background:#2650f0;"></div>
+      <blockquote style="margin:0;font-size:clamp(15px,1.8vw,26px);font-weight:700;line-height:1.6;color:#fff;letter-spacing:-.01em;border:none;padding:0;max-width:none;">
+        「實體CD不再是用來聽的，而是用來看的——<br>
+        <span style="color:#2650f0;">封面是消費者與新音樂相遇的第一個地方。</span>」
+      </blockquote>
+      <div style="display:flex;align-items:center;gap:20px;">
+        <div style="width:1px;height:40px;background:rgba(255,255,255,0.2);"></div>
+        <div>
+          <div style="font-size:15px;font-weight:700;color:#fff;letter-spacing:2px;">閔熙珍</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:4px;letter-spacing:2px;">ART DIRECTOR / OOAK CEO</div>
+          <div class="cite">閔熙珍專訪，Vogue Korea, 2022.08</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右：為什麼值得研究 -->
+    <div class="col" style="gap:0;">
+      <div class="label" style="color:rgba(255,255,255,0.4);margin-bottom:12px;">// 為什麼值得被研究 · WHY IT MATTERS</div>
+      <div style="display:flex;flex-direction:column;flex:1;">
+
+        <!-- 理由一 -->
+        <div style="flex:1;padding:24px 28px;display:flex;flex-direction:column;justify-content:center;gap:8px;border-bottom:1px solid rgba(255,255,255,.08);">
+          <div style="font-size:10px;color:rgba(255,255,255,.3);letter-spacing:3px;">01 · 感知先於意識</div>
+          <div style="font-size:15px;font-weight:700;color:#fff;line-height:1.5;">你的判斷在你意識到之前，已經發生了</div>
+          <a class="cite" href="https://doi.org/10.1037/0003-066X.35.2.151" target="_blank" rel="noopener">Zajonc, R.B., "Feeling and Thinking: Preferences Need No Inferences", American Psychologist, 35(2), 1980</a>
+        </div>
+
+        <!-- 理由二 -->
+        <div style="flex:1;padding:24px 28px;display:flex;flex-direction:column;justify-content:center;gap:8px;border-bottom:1px solid rgba(255,255,255,.08);">
+          <div style="font-size:10px;color:rgba(255,255,255,.3);letter-spacing:3px;">02 · 視覺感知有普同基礎</div>
+          <div style="font-size:15px;font-weight:700;color:#fff;line-height:1.5;">感知系統是共同的，詮釋框架因文化而異</div>
+          <a class="cite" href="https://doi.org/10.1002/col.20010" target="_blank" rel="noopener">Ou, L.C. et al., "A study of colour emotion and colour preference", Color Research & Application, Wiley, 2004</a>
+        </div>
+
+        <!-- 理由三 -->
+        <div style="flex:1;padding:24px 28px;display:flex;flex-direction:column;justify-content:center;gap:8px;">
+          <div style="font-size:10px;color:rgba(255,255,255,.3);letter-spacing:3px;">03 · 可測量，可設計</div>
+          <div style="font-size:15px;font-weight:700;color:#fff;line-height:1.5;">直覺可以被系統化，感受可以被刻意製造</div>
+          <a class="cite" href="https://scholar.google.com/scholar?q=Norman+Emotional+Design+Basic+Books+2004" target="_blank" rel="noopener">Norman, D.A., Emotional Design: Why We Love (or Hate) Everyday Things, Basic Books, 2004</a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- P04 — 破題（三層回聲） -->
+<section class="page dark" id="p03" style="position:relative;overflow:hidden;justify-content:flex-end;padding-bottom:10vh;">
+  <div class="page-num" style="position:absolute;top:72px;left:10vw;z-index:3;">03 / 08</div>
+
+  <!-- 三層回聲疊字 -->
+  <div id="p04-wrap" style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 10vw;pointer-events:none;transition:transform .25s ease-out;">
+    <div id="p04-e1" style="font-size:clamp(80px,14vw,160px);font-weight:900;line-height:.85;color:rgba(255,255,255,.04);letter-spacing:-.02em;">為什麼？</div>
+    <div id="p04-e2" style="font-size:clamp(70px,12vw,140px);font-weight:900;line-height:.85;color:rgba(255,255,255,.1);letter-spacing:-.02em;">為什麼？</div>
+    <div id="p04-e3" style="font-size:clamp(60px,10vw,120px);font-weight:900;line-height:.85;color:#fff;letter-spacing:-.02em;">為什麼？</div>
+  </div>
+
+  <!-- 底部：左文字 + 藍色分隔 + 右標語，全部一行 -->
+  <div id="p04-bar" style="position:relative;z-index:2;padding-top:28px;display:flex;justify-content:space-between;align-items:center;gap:32px;">
+    <div style="display:flex;flex-direction:column;gap:5px;">
+      <p style="font-size:13px;color:rgba(255,255,255,.4);line-height:1.6;margin:0;white-space:nowrap;">字體、線條、色彩——如何在你意識到之前，已經改變了你的感受</p>
+      <p style="font-size:10px;color:rgba(255,255,255,.2);line-height:1.5;margin:0;letter-spacing:.03em;">「情感反應先於認知判斷」— Zajonc, <em>American Psychologist</em>, 1980</p>
+    </div>
+    <div id="p04-vline" style="width:2px;height:40px;background:#2650f0;flex-shrink:0;"></div>
+    <div id="p04-answer" style="font-size:clamp(16px,1.6vw,26px);font-weight:600;text-align:right;white-space:nowrap;letter-spacing:.04em;">答案藏在設計裡</div>
+  </div>
+</section>
+
+<!-- P04 — 各地封面風格比較 -->
+<section class="page" id="p04" style="justify-content:flex-start;gap:20px;padding-top:52px;padding-bottom:52px;">
+  <div class="page-num">04 / 08</div>
+  <div style="display:flex;flex-direction:column;gap:6px;">
+    <div class="label">// 設計師個案 · THREE APPROACHES</div>
+    <h2>三位設計師，<span class="blue">三種截然不同的哲學</span></h2>
+  </div>
+
+  <div style="display:flex;gap:4vw;flex:1;min-height:0;align-items:stretch;">
+
+    <!-- 左欄：精簡時間軸 -->
+    <div style="width:340px;flex-shrink:0;display:flex;flex-direction:column;gap:0;">
+      <div class="label" style="margin-bottom:6px;">// 歷史脈絡</div>
+      <div class="tl-item" style="border-top:1px solid #D8D0C4;padding:14px 0;">
+        <div class="tl-year" style="font-size:20px;min-width:70px;">1938</div>
+        <div class="tl-desc" style="font-size:12px;">Alex Steinweiss 發明彩色封面
+          <div class="cite">Columbia Records Archive, 1938</div>
+        </div>
+      </div>
+      <div class="tl-item" style="padding:14px 0;">
+        <div class="tl-year" style="font-size:20px;min-width:70px;">1967</div>
+        <div class="tl-desc" style="font-size:12px;">Beatles《Sgt. Pepper's》封面成為藝術品
+          <a class="cite" href="https://www.rollingstone.com/music/music-lists/best-album-covers-1235035232/" target="_blank" rel="noopener">Rolling Stone, "100 Best Album Covers", 2011</a>
+        </div>
+      </div>
+      <div class="tl-item" style="padding:14px 0;">
+        <div class="tl-year" style="font-size:20px;min-width:70px;">2000s</div>
+        <div class="tl-desc" style="font-size:12px;">串流崛起，設計成差異化的最後防線</div>
+      </div>
+      <div class="tl-item" style="padding:14px 0;">
+        <div class="tl-year" style="font-size:20px;min-width:70px;">2003</div>
+        <div class="tl-desc" style="font-size:12px;">台灣：聶永真以字體敘事風格在設計界崛起，多次獲金曲獎最佳裝幀設計
+          <div class="cite">金曲獎官方紀錄，文化部，2010</div>
+        </div>
+      </div>
+      <div class="tl-item" style="border-bottom:none;padding:14px 0;">
+        <div class="tl-year" style="font-size:20px;min-width:70px;">2010→</div>
+        <div class="tl-desc" style="font-size:12px;">實體回歸，封面成收藏品</div>
+      </div>
+    </div>
+
+    <!-- 右欄：3 格地區比較（左圖右文橫向排版）-->
+    <div style="flex:1;display:flex;flex-direction:column;gap:1px;background:#D8D0C4;align-self:start;">
+
+      <!-- 美國 -->
+      <div style="background:#F4EFE6;display:grid;grid-template-columns:180px 1fr;overflow:hidden;min-height:180px;">
+        <div style="position:relative;overflow:hidden;">
+          <img src="img_05.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;">
+          <div style="position:absolute;top:10px;left:10px;font-size:10px;color:#fff;background:rgba(0,0,0,.55);padding:3px 8px;letter-spacing:2px;">🇺🇸 US</div>
+        </div>
+        <div style="padding:24px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div style="font-size:17px;font-weight:700;color:#1a1510;">Mark Ryden</div>
+            <div style="font-size:12px;color:#2650f0;letter-spacing:1px;">超現實主義插畫家</div>
+            <p style="margin:0;font-size:13px;max-width:480px;line-height:1.7;color:#4a4038;">封面是藝術家世界觀的完整輸出——符號與隱喻層層堆疊，觀眾必須主動解讀</p>
+          </div>
+          <div>
+            <div class="tags" style="margin-bottom:8px;">
+              <span class="tag">符號隱喻</span>
+              <span class="tag">超現實</span>
+            </div>
+            <div style="font-size:11px;color:#9a9088;font-style:italic;border-top:1px solid #D8D0C4;padding-top:8px;">Michael Jackson — Dangerous · 1991</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 韓國 -->
+      <div style="background:#F4EFE6;display:grid;grid-template-columns:180px 1fr;overflow:hidden;min-height:180px;">
+        <div style="position:relative;overflow:hidden;background:#ede8df;">
+          <img src="img_07.jpg" style="width:100%;height:100%;object-fit:contain;padding:12px;box-sizing:border-box;display:block;">
+          <div style="position:absolute;top:10px;left:10px;font-size:10px;color:#1a1510;background:rgba(255,255,255,.75);padding:3px 8px;letter-spacing:2px;">🇰🇷 KR</div>
+        </div>
+        <div style="padding:24px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div style="font-size:17px;font-weight:700;color:#1a1510;">閔熙珍 MIN HEE-JIN</div>
+            <div style="font-size:12px;color:#2650f0;letter-spacing:1px;">藝術總監 · OOAK CEO</div>
+            <p style="margin:0;font-size:13px;max-width:480px;line-height:1.7;color:#4a4038;">多版本封面是同一概念的不同切角——視覺識別在一致中保有流動感</p>
+          </div>
+          <div>
+            <div class="tags" style="margin-bottom:8px;">
+              <span class="tag">Y2K復古</span>
+              <span class="tag">視覺識別</span>
+            </div>
+            <div style="font-size:11px;color:#9a9088;font-style:italic;border-top:1px solid #D8D0C4;padding-top:8px;">NewJeans 1st EP · 2022</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 台灣 -->
+      <div style="background:#F4EFE6;display:grid;grid-template-columns:180px 1fr;overflow:hidden;min-height:180px;">
+        <div style="position:relative;overflow:hidden;">
+          <img src="img_11.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;">
+          <div style="position:absolute;top:10px;left:10px;font-size:10px;color:#fff;background:rgba(0,0,0,.55);padding:3px 8px;letter-spacing:2px;">🇹🇼 TW</div>
+        </div>
+        <div style="padding:24px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div style="font-size:17px;font-weight:700;color:#1a1510;">聶永真 Aaron Nieh</div>
+            <div style="font-size:12px;color:#2650f0;letter-spacing:1px;">平面設計師</div>
+            <p style="margin:0;font-size:13px;max-width:480px;line-height:1.7;color:#4a4038;">字體編排本身就是設計語言——不追求視覺震撼，以情感敘事打動人</p>
+          </div>
+          <div>
+            <div class="tags" style="margin-bottom:8px;">
+              <span class="tag">敘事設計</span>
+              <span class="tag">字體即風格</span>
+            </div>
+            <div style="font-size:11px;color:#9a9088;font-style:italic;border-top:1px solid #D8D0C4;padding-top:8px;">周杰倫 — 葉惠美 · 2003</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <p style="font-size:13px;color:#6a6058;font-style:italic;margin:0;">▸ 感知系統是人類共同的，但文化賦予了不同的詮釋框架——這就是為什麼同樣的視覺，在不同脈絡下說出不同的話
+    <a class="cite" style="display:inline;font-style:normal;" href="https://doi.org/10.1002/col.20010" target="_blank" rel="noopener">Ou et al., Color Research & Application, 2004</a>
+  </p>
+</section>
+
+<!-- P09 — Lady Gaga Chromatica 專頁 -->
+<section class="page" id="p09" style="justify-content:flex-start;gap:20px;">
+  <div class="page-num">05 / 08</div>
+  <div class="label">// 主案例 · CASE STUDY · 機制解析</div>
+
+  <div class="cols" style="align-items:flex-start;gap:8vw;">
+
+    <!-- 左：封面圖 -->
+    <div style="flex:1.1;min-width:0;">
+      <img src="gaga-chromatica.jpg" style="width:100%;height:auto;display:block;border-radius:2px;">
+    </div>
+
+    <!-- 右：介紹文字 -->
+    <div class="col" style="flex:1.4;">
+      <div>
+        <h2>LADY GAGA</h2>
+        <div class="label" style="margin-top:8px;">Chromatica · 2020</div>
+      </div>
+
+      <div style="border-top:1px solid #D8D0C4;display:flex;flex-direction:column;gap:0;">
+        <div style="padding:12px 0;border-bottom:1px solid #D8D0C4;display:flex;gap:24px;align-items:baseline;">
+          <div style="display:flex;flex-direction:column;gap:3px;min-width:90px;">
+            <div style="font-size:12px;font-weight:700;color:#2650f0;letter-spacing:1px;">色彩飽和度</div>
+            <div style="font-size:10px;color:#9a9088;letter-spacing:1px;">→ P06 機制③</div>
+          </div>
+          <p style="margin:0;max-width:none;font-size:13px;">霓虹粉紅的極高飽和度直接觸發強烈情緒反應——不需要任何語言，顏色本身就完成了情緒設定</p>
+        </div>
+        <div style="padding:12px 0;border-bottom:1px solid #D8D0C4;display:flex;gap:24px;align-items:baseline;">
+          <div style="display:flex;flex-direction:column;gap:3px;min-width:90px;">
+            <div style="font-size:12px;font-weight:700;color:#2650f0;letter-spacing:1px;">價值觀傳遞</div>
+            <div style="font-size:10px;color:#9a9088;letter-spacing:1px;">→ P07 機制①</div>
+          </div>
+          <p style="margin:0;max-width:none;font-size:13px;">封面不描述 Gaga 這個人，而是建立一整套世界觀——設計師用視覺輸出了價值立場，觀眾從封面完成身份認同</p>
+        </div>
+        <div style="padding:12px 0;border-bottom:1px solid #D8D0C4;display:flex;gap:24px;align-items:baseline;">
+          <div style="display:flex;flex-direction:column;gap:3px;min-width:90px;">
+            <div style="font-size:12px;font-weight:700;color:#2650f0;letter-spacing:1px;">歸屬感建立</div>
+            <div style="font-size:10px;color:#9a9088;letter-spacing:1px;">→ P07 機制③</div>
+          </div>
+          <p style="margin:0;max-width:none;font-size:13px;">封面明確劃出「屬於誰」的邊界——進入這個視覺世界，就是加入一個有共同語言的群體</p>
+        </div>
+        <div style="padding:12px 0;display:flex;gap:24px;align-items:baseline;">
+          <div style="display:flex;flex-direction:column;gap:3px;min-width:90px;">
+            <div style="font-size:12px;font-weight:700;color:#2650f0;letter-spacing:1px;">設計結果</div>
+            <div style="font-size:10px;color:#9a9088;letter-spacing:1px;">三個機制同時作用</div>
+          </div>
+          <p style="margin:0;max-width:none;font-size:14px;">封面成為 Pride Month 象徵圖像，影響超越音樂本身——視覺機制疊加時，設計的力量可以改變社會意義</p>
+        </div>
+      </div>
+
+      <blockquote style="font-size:15px;">「我不是在設計專輯，我是在建造一個讓所有人都能存在的地方」</blockquote>
+      <div class="cite">Lady Gaga 專訪，Vogue US, May 2020</div>
+    </div>
+
+  </div>
+
+  <!-- 延伸比較：同機制、不同視覺 -->
+  <div style="border-top:1px solid #D8D0C4;padding-top:20px;display:flex;flex-direction:column;gap:12px;">
+    <div class="label">// 解剖這三張封面——字體、線條、色彩，三個機制全部上場</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#D8D0C4;">
+
+      <!-- DAMN. -->
+      <div style="background:#F4EFE6;display:grid;grid-template-columns:100px 1fr;gap:0;">
+        <!-- 封面圖 -->
+        <div style="min-height:120px;overflow:hidden;position:relative;">
+          <img src="damn.jpg" style="width:100%;height:100%;object-fit:contain;object-position:center;display:block;background:#c0392b;">
+        </div>
+        <!-- 文字 -->
+        <div style="padding:18px 20px;display:flex;flex-direction:column;gap:8px;justify-content:center;">
+          <div style="display:flex;flex-direction:column;gap:2px;">
+            <div style="font-size:13px;font-weight:700;color:#1a1510;">Kendrick Lamar — DAMN.</div>
+            <div style="font-size:11px;color:#9a9088;letter-spacing:1px;">2017 · 紅底白字 · 極簡排版</div>
+          </div>
+          <div style="font-size:12px;color:#4a4038;line-height:1.65;">視覺完全相反——無圖像、無色彩、只有一個詞。但觸發的是同樣的機制：<span style="color:#1a1510;font-weight:600;">「我懂這張在說什麼」</span>——極簡設計直接對應身份認同心理。</div>
+          <div class="tags">
+            <span class="tag">極簡衝擊</span>
+            <span class="tag">身份認同</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1989 -->
+      <div style="background:#F4EFE6;display:grid;grid-template-columns:100px 1fr;gap:0;">
+        <!-- 封面圖 -->
+        <div style="min-height:120px;overflow:hidden;position:relative;">
+          <img src="1989.jpg" style="width:100%;height:100%;object-fit:contain;object-position:center;display:block;background:#b8c8d4;">
+        </div>
+        <!-- 文字 -->
+        <div style="padding:18px 20px;display:flex;flex-direction:column;gap:8px;justify-content:center;">
+          <div style="display:flex;flex-direction:column;gap:2px;">
+            <div style="font-size:13px;font-weight:700;color:#1a1510;">Taylor Swift — 1989</div>
+            <div style="font-size:11px;color:#9a9088;letter-spacing:1px;">2014 · 寶麗來即視感 · 親密手寫</div>
+          </div>
+          <div style="font-size:12px;color:#4a4038;line-height:1.65;">柔和藍灰、手寫字體、像私人相冊——視覺在傳遞<span style="color:#1a1510;font-weight:600;">「她在跟我一個人說話」</span>。同樣是歸屬感，但用親密感包裝，不是星球。</div>
+          <div class="tags">
+            <span class="tag">親密感設計</span>
+            <span class="tag">歸屬感</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <p style="font-size:13px;color:#6a6058;margin:0;font-style:italic;">▸ 視覺語言截然不同，背後的機制卻一樣——接下來，我們把這些機制拆開來看</p>
+  </div>
+
+</section>
+
+<!-- P06 — 設計心理學：三個視覺機制 -->
+<section class="page" id="p10">
+  <div class="page-num">06 / 08</div>
+  <div>
+    <div class="label" style="margin-bottom:12px;">// 完形心理學 · GESTALT · VISUAL MECHANISMS</div>
+    <h2>封面設計如何影響你的感知，<span class="blue">有研究證明</span></h2>
+    <p style="margin-top:10px;">三個視覺元素，三種被操控的方式——機制根植於完形心理學（Gestalt）對人類視覺系統的描述</p>
+  </div>
+
+  <div class="grid-3" style="flex:1;">
+
+    <!-- 01 字體形狀 -->
+    <div class="grid-cell" style="gap:0;padding:0;overflow:hidden;">
+
+      <!-- 上半：視覺示範 -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;height:180px;">
+        <!-- 稜角示範：Bebas Neue — 極度凝縮、硬朗 -->
+        <div style="background:#0a0a14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;position:relative;overflow:hidden;">
+          <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 18px,rgba(255,255,255,.03) 18px,rgba(255,255,255,.03) 19px);"></div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:38px;color:#fff;letter-spacing:.12em;text-transform:uppercase;position:relative;z-index:1;text-align:center;line-height:1;transform:skewX(-4deg);">MIROH</div>
+          <div style="font-size:9px;color:rgba(255,255,255,.28);letter-spacing:3px;position:relative;z-index:1;font-family:'Bebas Neue',sans-serif;">STRAY KIDS · 2019</div>
+        </div>
+        <!-- 圓角示範：Nunito — 端點真正的圓弧 -->
+        <div style="background:#c4e0f4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px;">
+          <div style="font-family:'Nunito',sans-serif;font-weight:300;font-size:15px;color:#0a2a40;letter-spacing:.18em;text-align:center;">Sparkling</div>
+          <div style="font-family:'Nunito',sans-serif;font-weight:400;font-size:28px;color:#0a2a40;letter-spacing:.08em;">Blue</div>
+          <div style="font-size:9px;color:rgba(10,42,64,.4);letter-spacing:2px;font-family:'Nunito',sans-serif;">MINI ALBUM</div>
+        </div>
+      </div>
+
+      <!-- 下半：文字說明 -->
+      <div style="padding:20px 22px;display:flex;flex-direction:column;gap:10px;">
+        <div style="font-size:10px;color:#9a9088;letter-spacing:3px;">// 01 · 字體心理學</div>
+        <h3 style="font-size:15px;">字體形狀改變你對音樂的預期</h3>
+        <div style="display:flex;gap:16px;font-size:12px;color:#4a4038;line-height:1.5;">
+          <span><strong style="color:#1a1510;">稜角</strong> → 粗獷攻擊</span>
+          <span style="color:#D8D0C4;">|</span>
+          <span><strong style="color:#1a1510;">圓角</strong> → 柔軟情緒</span>
+        </div>
+        <div style="font-size:11px;color:#9a9088;">Crossmodal correspondence · Gestalt figure-ground</div>
+        <a class="cite" href="https://doi.org/10.3758/s13414-010-0073-7" target="_blank" rel="noopener">Spence, 2011；Köhler, 1947</a>
+      </div>
+    </div>
+
+    <!-- 02 線條構成 -->
+    <div class="grid-cell" style="gap:0;padding:0;overflow:hidden;">
+
+      <!-- 上半：視覺示範 -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;height:180px;">
+        <!-- 水平線條示範（Metallica Black Album）-->
+        <div style="background:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px;position:relative;overflow:hidden;">
+          <div style="position:absolute;left:0;right:0;top:30%;height:1px;background:rgba(255,255,255,.06);"></div>
+          <div style="position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(255,255,255,.09);"></div>
+          <div style="position:absolute;left:0;right:0;top:70%;height:1px;background:rgba(255,255,255,.06);"></div>
+          <div style="font-size:11px;font-weight:900;color:rgba(255,255,255,.55);letter-spacing:.12em;text-transform:uppercase;position:relative;z-index:1;">METALLICA</div>
+          <div style="width:40px;height:1px;background:rgba(255,255,255,.2);"></div>
+          <div style="font-size:9px;color:rgba(255,255,255,.25);letter-spacing:2px;position:relative;z-index:1;">THE BLACK ALBUM</div>
+        </div>
+        <!-- 正交格線示範（NewJeans）-->
+        <div style="background:#ede8df;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1px;background-color:#c8c0b4;">
+          <div style="background:#ede8df;display:flex;align-items:center;justify-content:center;">
+            <div style="width:32px;height:32px;border:1.5px solid #2650f0;border-radius:50%;"></div>
+          </div>
+          <div style="background:#ede8df;display:flex;align-items:center;justify-content:center;">
+            <div style="font-size:9px;color:#2650f0;letter-spacing:1px;text-align:center;line-height:1.6;">NEW<br>JEANS</div>
+          </div>
+          <div style="background:#ede8df;display:flex;align-items:center;justify-content:center;">
+            <div style="width:28px;height:4px;background:#2650f0;"></div>
+          </div>
+          <div style="background:#ede8df;display:flex;align-items:center;justify-content:center;">
+            <div style="width:28px;height:28px;background:#2650f0;opacity:.12;border:1px solid #2650f0;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 下半：文字說明 -->
+      <div style="padding:20px 22px;display:flex;flex-direction:column;gap:10px;">
+        <div style="font-size:10px;color:#9a9088;letter-spacing:3px;">// 02 · 線條構成</div>
+        <h3 style="font-size:15px;">水平垂直線條提升市場表現</h3>
+        <p style="max-width:none;font-size:13px;line-height:1.5;margin:0;">正交線條比例越高 → <strong style="color:#1a1510;">銷售與播放量越高</strong></p>
+        <div style="font-size:11px;color:#9a9088;">Gestalt Prägnanz · 規律性原則</div>
+        <a class="cite" href="https://doi.org/10.1002/mar.21959" target="_blank" rel="noopener">Joye et al., 2024；Wertheimer, 1923</a>
+      </div>
+    </div>
+
+    <!-- 03 色彩飽和度 -->
+    <div class="grid-cell" style="gap:0;padding:0;overflow:hidden;">
+
+      <!-- 上半：視覺示範 -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;height:180px;">
+        <!-- SOUR：低飽和 -->
+        <div style="background:#c9a8c4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;">
+          <div style="font-size:11px;color:rgba(42,10,36,.5);letter-spacing:3px;">LOW SAT.</div>
+          <div style="font-size:30px;font-weight:700;color:#3a1235;letter-spacing:.08em;">sour</div>
+          <div style="width:48px;height:3px;background:rgba(58,18,53,.25);"></div>
+          <div style="font-size:9px;color:rgba(42,10,36,.4);letter-spacing:1px;text-align:center;line-height:1.6;">壓抑 · 內向<br>心碎 · 向內</div>
+        </div>
+        <!-- GUTS：高飽和 -->
+        <div style="background:#1a0a2e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;position:relative;overflow:hidden;">
+          <div style="position:absolute;top:-20px;left:-20px;width:80px;height:80px;background:radial-gradient(circle,rgba(147,0,255,.6),transparent 70%);"></div>
+          <div style="position:absolute;bottom:-10px;right:-10px;width:60px;height:60px;background:radial-gradient(circle,rgba(57,255,20,.5),transparent 70%);"></div>
+          <div style="font-size:11px;color:rgba(255,255,255,.4);letter-spacing:3px;position:relative;z-index:1;">HIGH SAT.</div>
+          <div style="font-size:30px;font-weight:900;color:#fff;letter-spacing:.06em;position:relative;z-index:1;">GUTS</div>
+          <div style="width:48px;height:3px;background:linear-gradient(90deg,#9300ff,#39ff14);position:relative;z-index:1;"></div>
+          <div style="font-size:9px;color:rgba(255,255,255,.5);letter-spacing:1px;text-align:center;line-height:1.6;position:relative;z-index:1;">憤怒 · 外放<br>對抗 · 爆發</div>
+        </div>
+      </div>
+
+      <!-- 下半：文字說明 -->
+      <div style="padding:20px 22px;display:flex;flex-direction:column;gap:10px;">
+        <div style="font-size:10px;color:#9a9088;letter-spacing:3px;">// 03 · 色彩飽和度</div>
+        <h3 style="font-size:15px;">飽和度控制你的情緒強度</h3>
+        <div style="display:flex;gap:16px;font-size:12px;color:#4a4038;line-height:1.5;">
+          <span><strong style="color:#1a1510;">低飽和</strong> → 壓抑沉靜</span>
+          <span style="color:#D8D0C4;">|</span>
+          <span><strong style="color:#1a1510;">高飽和</strong> → 激動爆發</span>
+        </div>
+        <div style="font-size:11px;color:#9a9088;">Color arousal · 同藝人 · 只換飽和度</div>
+        <a class="cite" href="https://doi.org/10.1002/col.20476" target="_blank" rel="noopener">Küller et al., 2009；Elliot & Maier, 2014</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 橋接說明：P06 → P07 -->
+  <div style="border-top:1px solid #D8D0C4;padding-top:16px;display:flex;gap:20px;align-items:baseline;">
+    <div style="font-size:10px;color:#9a9088;letter-spacing:3px;white-space:nowrap;">// 感知 → 認同</div>
+    <p style="margin:0;font-size:13px;color:#6a6058;line-height:1.7;max-width:none;">感知累積成<strong style="color:#1a1510;">情緒記憶</strong>，情緒記憶觸發<strong style="color:#1a1510;">身份認同</strong> — LeDoux, 1996；Norman, 2004</p>
+  </div>
+
+</section>
+
+
+<!-- P07 — 設計心理學：三大機制 -->
+<section class="page" id="p07" style="justify-content:flex-start;gap:28px;">
+  <div class="page-num">07 / 08</div>
+
+  <div>
+    <div class="label">// DESIGN · PSYCHOLOGY · 設計心理學</div>
+    <h2 style="margin-top:10px;">設計如何 <span class="blue">觸動身份認同</span></h2>
+    <p style="margin-top:8px;">感知累積成情緒記憶，情緒記憶觸發自我定位——三種心理機制，讓一張封面從「視覺刺激」變成「自我表述」</p>
+  </div>
+
+  <div class="grid-3" style="flex:1;">
+
+    <!-- ① 價值觀傳遞 -->
+    <div class="grid-cell" style="gap:16px;">
+      <div style="font-size:44px;font-weight:900;color:#E4DDD0;line-height:1;">①</div>
+      <div>
+        <div class="label">// PSYCHOLOGY ①</div>
+        <h3 style="margin-top:6px;">價值觀傳遞</h3>
+      </div>
+      <p style="max-width:none;color:#2650f0;font-weight:600;font-size:14px;margin:0;">「你買的不只是音樂」</p>
+      <div style="border-top:1px solid #D8D0C4;padding-top:14px;">
+        <div style="font-size:13px;color:#4a4038;line-height:1.65;">封面傳遞設計師<strong style="color:#1a1510;">世界觀</strong>，成為觀眾的<strong style="color:#1a1510;">身份符號</strong></div>
+      </div>
+      <blockquote style="font-size:12px;margin:0;padding-left:14px;">「設計是個性、品味與價值觀的表達」<br><span style="color:#9a9088;font-size:11px;">— Sagmeister</span></blockquote>
+      <a class="cite" href="https://scholar.google.com/scholar?q=Sagmeister+Things+I+Have+Learned+My+Life+So+Far+Abrams+2008" target="_blank" rel="noopener">Sagmeister, S., Things I Have Learned in My Life So Far, Abrams, 2008</a>
+      <a class="cite" href="https://doi.org/10.2307/3151897" target="_blank" rel="noopener">Aaker, J.L., "Dimensions of Brand Personality", Journal of Marketing Research, 34(3), 1997</a>
+    </div>
+
+    <!-- ② 版本差異設計 -->
+    <div class="grid-cell" style="gap:16px;">
+      <div style="font-size:44px;font-weight:900;color:#E4DDD0;line-height:1;">②</div>
+      <div>
+        <div class="label">// PSYCHOLOGY ②</div>
+        <h3 style="margin-top:6px;">版本差異設計</h3>
+      </div>
+      <p style="max-width:none;color:#2650f0;font-weight:600;font-size:14px;margin:0;">「每個版本，說的是不同的故事」</p>
+      <div style="border-top:1px solid #D8D0C4;padding-top:14px;">
+        <div style="font-size:13px;color:#4a4038;line-height:1.65;"><strong style="color:#1a1510;">選擇哪個版本</strong>本身就是身份宣告——Bem（1972）自我知覺理論</div>
+      </div>
+      <a class="cite" href="https://doi.org/10.1016/S0065-2601(08)60024-6" target="_blank" rel="noopener">Bem, D.J., Advances in Experimental Social Psychology, 1972</a>
+      <div class="cite">閔熙珍專訪，Vogue Korea, 2022.08</div>
+    </div>
+
+    <!-- ③ 歸屬感 -->
+    <div class="grid-cell" style="gap:16px;">
+      <div style="font-size:44px;font-weight:900;color:#E4DDD0;line-height:1;">③</div>
+      <div>
+        <div class="label">// PSYCHOLOGY ③</div>
+        <h3 style="margin-top:6px;">歸屬感</h3>
+      </div>
+      <p style="max-width:none;color:#2650f0;font-weight:600;font-size:14px;margin:0;">「你不是在買專輯」</p>
+      <div style="display:flex;flex-direction:column;gap:0;border-top:1px solid #D8D0C4;padding-top:14px;">
+        <div style="font-size:11px;color:#9a9088;letter-spacing:.5px;margin-bottom:8px;">Norman（2004）三層設計心理學</div>
+        <div style="display:flex;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid #D8D0C4;">
+          <div style="font-size:10px;font-weight:700;color:#2650f0;letter-spacing:1px;white-space:nowrap;min-width:72px;">VISCERAL</div>
+          <div style="font-size:12px;color:#4a4038;">視覺直覺反應</div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid #D8D0C4;">
+          <div style="font-size:10px;font-weight:700;color:#2650f0;letter-spacing:1px;white-space:nowrap;min-width:72px;">BEHAVIORAL</div>
+          <div style="font-size:12px;color:#4a4038;">功能互動體驗</div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center;padding:7px 0;">
+          <div style="font-size:10px;font-weight:700;color:#2650f0;letter-spacing:1px;white-space:nowrap;min-width:72px;">REFLECTIVE</div>
+          <div style="font-size:12px;color:#4a4038;"><strong style="color:#1a1510;">「這就是我」</strong></div>
+        </div>
+      </div>
+      <a class="cite" href="https://scholar.google.com/scholar?q=Norman+Emotional+Design+Basic+Books+2004" target="_blank" rel="noopener">Norman, 2004；Baumeister &amp; Leary, 1995</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- P16 — 最終句 -->
+<section class="page dark" id="p16" style="justify-content:space-between;align-items:center;text-align:center;">
+
+  <div></div>
+
+  <!-- 主視覺：置中 -->
+  <h1 id="p15-h1" style="font-size:clamp(36px,6vw,80px);line-height:1.1;letter-spacing:-.01em;color:#fff;width:100%;text-align:center;opacity:0;"></h1>
+
+  <!-- 底部：跑馬燈 + 名字 -->
+  <div id="p15-bottom" style="width:100%;display:flex;flex-direction:column;gap:20px;opacity:0;transition:opacity 1s ease;">
+    <div style="font-size:11px;color:rgba(255,255,255,0.25);letter-spacing:4px;text-align:center;">
+      DESIGN · PSYCHOLOGY · 設計心理學 · ALBUM COVER · 2026
+    </div>
+    <div style="display:flex;justify-content:center;gap:40px;align-items:center;">
+      <div style="text-align:center;">
+        <div style="font-size:10px;color:rgba(255,255,255,0.3);letter-spacing:2px;margin-bottom:4px;">G7 · 33 · D12371406</div>
+        <div style="font-size:14px;font-weight:600;color:rgba(255,255,255,0.7);letter-spacing:3px;">蘇　靖</div>
+      </div>
+      <div style="width:1px;height:32px;background:#2650f0;opacity:0.6;"></div>
+      <div style="text-align:center;">
+        <div style="font-size:10px;color:rgba(255,255,255,0.3);letter-spacing:2px;margin-bottom:4px;">G7 · 15 · D12370506</div>
+        <div style="font-size:14px;font-weight:600;color:rgba(255,255,255,0.7);letter-spacing:3px;">周莉蓉</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style id="anim-css">
+*{cursor:none!important;}
+#cur-dot{position:fixed;width:5px;height:5px;background:#2650f0;border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);}
+#cur-ring{position:fixed;width:32px;height:32px;border:1px solid rgba(38,80,240,.4);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s;}
+#cur-dot.on-dark{background:#fff;}
+#cur-ring.on-dark{border-color:rgba(255,255,255,.3);}
+#cur-ring.hover{width:44px;height:44px;border-color:#2650f0;}
+#scroll-bar{position:fixed;top:0;left:0;height:2px;width:0%;background:#2650f0;z-index:9999;}
+#page-nav{position:fixed;right:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:998;}
+.pnav-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.2);cursor:pointer;transition:background .35s,transform .35s,box-shadow .35s;}
+.pnav-dot.active{background:#2650f0;transform:scale(1.6);box-shadow:0 0 8px rgba(38,80,240,.6);}
+.pnav-dot:hover{background:rgba(255,255,255,.85);transform:scale(1.4);}
+#pnav-tip{
+  position:fixed;right:44px;
+  background:rgba(10,10,10,.85);
+  color:#fff;
+  font-size:11px;letter-spacing:1.5px;
+  padding:5px 10px;
+  border-left:2px solid #2650f0;
+  pointer-events:none;
+  z-index:999;
+  opacity:0;
+  transform:translateX(6px) translateY(-50%);
+  transition:opacity .2s,transform .2s;
+  white-space:nowrap;
+}
+#pnav-tip.show{opacity:1;transform:translateX(0) translateY(-50%);}
+#sticky-title{position:fixed;top:18px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:3px;color:rgba(255,255,255,.35);z-index:9000;pointer-events:none;opacity:0;transition:opacity .5s,color .5s;}
+#sticky-title.show{opacity:1;}
+#sticky-title.light{color:rgba(0,0,0,.28);}
+.mask-wrap{overflow-x:visible;overflow-y:hidden;display:block;padding-bottom:0.2em;margin-bottom:-0.2em;}
+.mask-inner{display:block;transform:translateY(105%);transition:transform .9s cubic-bezier(.16,1,.3,1);}
+.mask-inner.visible{transform:translateY(0);}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1);}
+.reveal.visible{opacity:1;transform:none;}
+.reveal-d1{transition-delay:.1s;}.reveal-d2{transition-delay:.2s;}.reveal-d3{transition-delay:.3s;}
+.stat-num{opacity:0;transform:scale(.75);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1);}
+.stat-num.visible{opacity:1;transform:scale(1);}
+.blue-line{width:0!important;transition:width .8s cubic-bezier(.16,1,.3,1);}
+.blue-line.visible{width:48px!important;}
+.tl-item{opacity:0;transform:translateX(-16px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1),background .25s;}
+.tl-item.visible{opacity:1;transform:none;}
+.tl-item:hover{background:rgba(38,80,240,.05);}
+.layer-item{opacity:0;transform:translateY(14px);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1);}
+.layer-item.visible{opacity:1;transform:none;}
+.layer-item:hover{transform:translateX(8px)!important;}
+.layer-num{transition:color .3s;}
+.layer-item:hover .layer-num{color:#2650f0;}
+.grid-cell{opacity:0;transform:translateY(12px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1),box-shadow .3s;}
+.grid-cell.visible{opacity:1;transform:none;}
+.grid-cell:hover{transform:translateY(-4px)!important;box-shadow:0 12px 32px rgba(38,80,240,.1);}
+.tag{opacity:0;transition:opacity .4s ease,background .2s,color .2s,border-color .2s,transform .2s;}
+.tag.visible{opacity:1;}
+.tag:hover{background:#2650f0;color:#fff;border-color:#2650f0;transform:translateY(-2px);}
+blockquote{opacity:0;transform:translateX(-12px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1);}
+blockquote.visible{opacity:1;transform:none;}
+.tw-block{opacity:0;transform:translateY(10px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1),border-color .3s;}
+.tw-block.visible{opacity:1;transform:none;}
+.tw-block:hover{border-color:#2650f0;}
+h2{transition:transform .35s cubic-bezier(.16,1,.3,1),color .3s;overflow:visible;}
+h2:hover{transform:translateY(-3px);}
+h3{transition:color .3s;}
+h3:hover{color:#2650f0;}
+.label{transition:opacity .3s;}
+.label:hover{opacity:.6;}
+#p14-marquee.fast{animation-duration:8s!important;}
+#p14-marquee > div{overflow:hidden;}
+#p14-marquee > div img{transition:transform .6s cubic-bezier(.16,1,.3,1);}
+#p14-marquee > div:hover img{transform:scale(1.06);}
+html{scroll-behavior:smooth;}
+</style><script id="anim-js">
+(function(){
+"use strict";
+
+// cursor
+var dot=document.createElement('div');dot.id='cur-dot';
+var ring=document.createElement('div');ring.id='cur-ring';
+document.body.appendChild(dot);document.body.appendChild(ring);
+var mx=window.innerWidth/2,my=window.innerHeight/2,rx=mx,ry=my;
+document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';},{passive:true});
+(function loop(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('a,button,.tag,.pnav-dot,.tl-item,.layer-item,.grid-cell,h2,h3').forEach(function(el){
+  el.addEventListener('mouseenter',function(){ring.classList.add('hover');});
+  el.addEventListener('mouseleave',function(){ring.classList.remove('hover');});
+});
+
+// cursor dark/light
+var pages=Array.from(document.querySelectorAll('section.page'));
+function updateCursor(){
+  var mid=window.scrollY+window.innerHeight/2;
+  var dark=false;
+  pages.forEach(function(p){if(mid>=p.offsetTop&&mid<p.offsetTop+p.offsetHeight)dark=p.classList.contains('dark');});
+  dot.classList.toggle('on-dark',dark);ring.classList.toggle('on-dark',dark);
+}
+window.addEventListener('scroll',updateCursor,{passive:true});
+
+// scroll bar
+var bar=document.createElement('div');bar.id='scroll-bar';document.body.appendChild(bar);
+window.addEventListener('scroll',function(){bar.style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%';},{passive:true});
+
+// sticky title
+var sticky=document.createElement('div');sticky.id='sticky-title';document.body.appendChild(sticky);
+var titles=['封面', '引言+數據', '為什麼？', '風格比較', '封面案例', '設計心理學', '三大機制', '終章'];
+function updateSticky(){
+  var mid=window.scrollY+window.innerHeight/2;
+  pages.forEach(function(p,i){
+    if(mid>=p.offsetTop&&mid<p.offsetTop+p.offsetHeight){
+      sticky.textContent=titles[i]||'';
+      sticky.classList.toggle('light',!p.classList.contains('dark'));
+      sticky.classList.toggle('show',window.scrollY>100);
+    }
+  });
+  if(window.scrollY<100)sticky.classList.remove('show');
+}
+window.addEventListener('scroll',updateSticky,{passive:true});
+
+// page nav
+var pageLabels = [
+  '封面','引言+數據','為什麼？','各地風格比較',
+  '封面案例','設計心理學','三大心理機制','END'
+];
+var nav=document.createElement('div');nav.id='page-nav';
+
+// tooltip element
+var navTip=document.createElement('div');navTip.id='pnav-tip';
+document.body.appendChild(navTip);
+
+pages.forEach(function(p,i){
+  var d=document.createElement('div');
+  d.className='pnav-dot'+(i===0?' active':'');
+  d.setAttribute('data-label', pageLabels[i]||('頁面 '+(i+1)));
+
+  d.addEventListener('click',function(){
+    p.scrollIntoView({behavior:'smooth'});
+  });
+
+  d.addEventListener('mouseenter',function(){
+    var r=d.getBoundingClientRect();
+    navTip.textContent=d.getAttribute('data-label');
+    navTip.style.top=(r.top+r.height/2)+'px';
+    navTip.classList.add('show');
+  });
+  d.addEventListener('mouseleave',function(){
+    navTip.classList.remove('show');
+  });
+
+  nav.appendChild(d);
+});
+document.body.appendChild(nav);
+window.addEventListener('scroll',function(){
+  var mid=window.scrollY+window.innerHeight/2;
+  pages.forEach(function(p,i){nav.children[i].classList.toggle('active',mid>=p.offsetTop&&mid<p.offsetTop+p.offsetHeight);});
+},{passive:true});
+
+// general IO — no rootMargin so all elements trigger
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});
+},{threshold:.08});
+
+// h2 mask reveal
+document.querySelectorAll('h2').forEach(function(el){
+  if(el.closest('#p01'))return;
+  var html=el.innerHTML;
+  el.innerHTML='<span class="mask-wrap"><span class="mask-inner">'+html+'</span></span>';
+  var inner=el.querySelector('.mask-inner');
+  new IntersectionObserver(function(e,obs){
+    if(e[0].isIntersecting){inner.classList.add('visible');obs.unobserve(el);}},{threshold:.08}).observe(el);
+});
+
+// h3, p, label, blockquote, tw-block
+document.querySelectorAll('h3').forEach(function(el){el.classList.add('reveal');io.observe(el);});
+document.querySelectorAll('p').forEach(function(el){el.classList.add('reveal','reveal-d1');io.observe(el);});
+document.querySelectorAll('.label').forEach(function(el){el.classList.add('reveal');io.observe(el);});
+document.querySelectorAll('blockquote').forEach(function(el){io.observe(el);});
+document.querySelectorAll('.tw-block').forEach(function(el,i){el.classList.add('reveal','reveal-d'+(i%3+1));io.observe(el);});
+document.querySelectorAll('.tl-item').forEach(function(el,i){el.style.transitionDelay=(i*.1)+'s';io.observe(el);});
+document.querySelectorAll('.layer-item').forEach(function(el,i){el.style.transitionDelay=(i*.08)+'s';io.observe(el);});
+document.querySelectorAll('.grid-cell').forEach(function(el,i){el.style.transitionDelay=(i*.06)+'s';io.observe(el);});
+document.querySelectorAll('.tag').forEach(function(el,i){el.style.transitionDelay=(i*.05)+'s';io.observe(el);});
+document.querySelectorAll('[style*="width:48px"][style*="height:3px"][style*="background:#2650f0"]').forEach(function(el){
+  el.classList.add('blue-line');
+  new IntersectionObserver(function(e,obs){if(e[0].isIntersecting){el.classList.add('visible');obs.unobserve(el);}},{threshold:.5}).observe(el);
+});
+
+// stat: observe for show + counter separately
+document.querySelectorAll('.stat-num').forEach(function(el){
+  var txt=el.textContent.trim(),m=txt.match(/^([0-9.]+)/);
+
+  // show animation
+  io.observe(el);
+
+  if(!m)return;
+  var target=parseFloat(m[1]),suffix=txt.slice(m[1].length);
+  var isInt=Number.isInteger(target);
+  el.textContent='0'+suffix;
+  el.style.cursor='pointer';
+  el.title='點擊重播';
+
+  function runCount(){
+    var t0=performance.now();
+    (function tick(now){
+      var t=Math.min((now-t0)/1600,1),ease=1-Math.pow(1-t,3);
+      el.textContent=(isInt?Math.round(target*ease):(target*ease).toFixed(1))+suffix;
+      if(t<1)requestAnimationFrame(tick);
+    })(t0);
+  }
+
+  new IntersectionObserver(function(e,obs){
+    if(!e[0].isIntersecting)return;
+    obs.unobserve(el);
+    runCount();
+  },{threshold:.3}).observe(el);
+
+  // 點擊重播 + 縮放反饋
+  el.addEventListener('click',function(){
+    el.style.transition='transform .1s';
+    el.style.transform='scale(.92)';
+    setTimeout(function(){
+      el.style.transform='';
+      runCount();
+    },120);
+  });
+});
+
+// P01
+var h1=document.querySelector('#p01 h1');
+if(h1){h1.style.cssText+='opacity:0;transform:translateY(20px);transition:opacity 1s cubic-bezier(.16,1,.3,1) .2s,transform 1s cubic-bezier(.16,1,.3,1) .2s;';requestAnimationFrame(function(){h1.style.opacity='1';h1.style.transform='none';});}
+var lb=document.querySelector('#p01 .label');
+if(lb){var lbt=lb.textContent;lb.textContent='';var li=0;setTimeout(function(){var t=setInterval(function(){if(li>=lbt.length){clearInterval(t);return;}lb.textContent+=lbt[li++];},45);},700);}
+
+// P03 parallax
+var p03imgs=document.querySelectorAll('#p03 [style*="position:absolute"] img');
+window.addEventListener('scroll',function(){
+  p03imgs.forEach(function(img){
+    var rect=img.closest('section').getBoundingClientRect();
+    img.style.transform='translateY('+(rect.top/window.innerHeight*25)+'px) scale(1.05)';
+  });
+},{passive:true});
+
+// P14 marquee
+var mq=document.getElementById('p14-marquee');
+if(mq){
+  mq.addEventListener('mouseenter',function(){mq.classList.add('fast');});
+  mq.addEventListener('mouseleave',function(){mq.classList.remove('fast');});
+  mq.querySelectorAll('div').forEach(function(el){
+    var img=el.querySelector('img');if(!img)return;
+    img.style.transition='transform .6s cubic-bezier(.16,1,.3,1)';
+    el.addEventListener('mouseenter',function(){img.style.transform='scale(1.06)';});
+    el.addEventListener('mouseleave',function(){img.style.transform='';});
+  });
+}
+
+})();
+</script>
+<style id="p15-css">
+
+/* ── 打字游標 ── */
+@keyframes cursor-blink { 0%,100%{opacity:1;} 50%{opacity:0;} }
+#p15-h1 .p15-cursor {
+  display:inline-block; width:3px; background:#2650f0;
+  margin-left:4px; vertical-align:middle; height:.8em;
+  animation: cursor-blink .7s infinite;
+}
+
+/* ── 藍字持續脈動光暈 ── */
+@keyframes p16-glow {
+  0%,100% { text-shadow: 0 0 0 rgba(38,80,240,0); }
+  50%      { text-shadow: 0 0 50px rgba(38,80,240,.7), 0 0 100px rgba(38,80,240,.3); }
+}
+#p15-h1 .p15-blue {
+  color: #2650f0;
+  animation: p16-glow 2.5s ease-in-out infinite;
+}
+
+/* ── 標題打字完成後整體微微上浮 ── */
+@keyframes p16-float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+#p15-h1.done {
+  animation: p16-float 5s ease-in-out infinite;
+  cursor: default;
+}
+
+/* ── 底部跑馬燈字 ── */
+@keyframes p16-label-scan {
+  0%   { letter-spacing: 4px; opacity: .25; }
+  50%  { letter-spacing: 6px; opacity: .45; }
+  100% { letter-spacing: 4px; opacity: .25; }
+}
+#p15-bottom > div:first-child {
+  animation: p16-label-scan 4s ease-in-out infinite;
+}
+
+/* ── 名字 hover ── */
+#p16 [style*="font-size:14px;font-weight:600"] {
+  transition: color .35s, letter-spacing .4s cubic-bezier(.16,1,.3,1);
+  cursor: default;
+}
+#p16 [style*="font-size:14px;font-weight:600"]:hover {
+  color: #fff !important;
+  letter-spacing: 6px;
+}
+
+/* ── 學號 hover ── */
+#p16 [style*="font-size:10px"] {
+  transition: color .3s, letter-spacing .3s;
+  cursor: default;
+}
+#p16 [style*="font-size:10px"]:hover {
+  color: rgba(255,255,255,.6) !important;
+  letter-spacing: 3px;
+}
+
+/* ── 藍色分隔線 pulse ── */
+@keyframes p16-vline {
+  0%,100% { opacity:.6; height:32px; }
+  50%      { opacity:1;  height:44px; }
+}
+#p16 [style*="width:1px;height:32px;background:#2650f0"] {
+  animation: p16-vline 3s ease-in-out infinite;
+}
+
+/* ── aurora ── */
+@keyframes p16-auroraA {
+  0%,100% { transform: translate(0,0) scale(1); }
+  50%      { transform: translate(-60px,40px) scale(1.2); }
+}
+@keyframes p16-auroraB {
+  0%,100% { transform: translate(0,0) scale(1); }
+  50%      { transform: translate(50px,-50px) scale(1.1); }
+}
+#p16-aurora-a {
+  position:absolute; width:70vw; height:70vh;
+  background: radial-gradient(ellipse, rgba(38,80,240,.1) 0%, transparent 70%);
+  top:0; left:-10%; pointer-events:none; z-index:0;
+  animation: p16-auroraA 10s ease-in-out infinite;
+}
+#p16-aurora-b {
+  position:absolute; width:55vw; height:55vh;
+  background: radial-gradient(ellipse, rgba(38,80,240,.07) 0%, transparent 70%);
+  bottom:0; right:-5%; pointer-events:none; z-index:0;
+  animation: p16-auroraB 13s ease-in-out infinite;
+}
+
+/* ── cursor 光暈 ── */
+#p16-glow {
+  position:absolute; inset:0; pointer-events:none; z-index:0;
+  transition: background .3s;
+}
+
+/* ── canvas ── */
+#p16-canvas { position:absolute; inset:0; pointer-events:none; z-index:0; opacity:.55; }
+
+/* ── z-index 層 ── */
+#p16 > *:not(#p16-canvas):not(#p16-aurora-a):not(#p16-aurora-b):not(#p16-glow) {
+  position:relative; z-index:1;
+}
+
+/* ── 水平線展開 ── */
+#p16-line {
+  position:absolute; bottom:0; left:0; right:0;
+  height:1px; background:linear-gradient(90deg, transparent, #2650f0, transparent);
+  transform:scaleX(0); transform-origin:center;
+  transition:transform 1.5s cubic-bezier(.16,1,.3,1);
+  z-index:1;
+}
+#p16-line.show { transform:scaleX(1); }
+
+</style><script id="p15-js">
+(function(){
+  var p16 = document.getElementById('p16');
+  var h1  = document.getElementById('p15-h1');
+  var bottom = document.getElementById('p15-bottom');
+  if(!h1 || !p16) return;
+
+  /* ── 背景層 ── */
+  p16.style.position = 'relative';
+  p16.style.overflow = 'hidden';
+
+  // canvas 粒子
+  var canvas = document.createElement('canvas');
+  canvas.id = 'p16-canvas';
+  p16.insertBefore(canvas, p16.firstChild);
+  var ctx = canvas.getContext('2d');
+  var pts = [];
+  function rsz(){
+    canvas.width  = p16.offsetWidth;
+    canvas.height = p16.offsetHeight;
+  }
+  rsz();
+  for(var i=0;i<80;i++) pts.push({
+    x:Math.random()*canvas.width, y:Math.random()*canvas.height,
+    r:Math.random()*1.5+.2,
+    dx:(Math.random()-.5)*.22, dy:(Math.random()-.5)*.22,
+    o:Math.random()*.5+.05
+  });
+  (function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pts.forEach(function(p){
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(255,255,255,'+p.o+')'; ctx.fill();
+      p.x+=p.dx; p.y+=p.dy;
+      if(p.x<0||p.x>canvas.width)  p.dx*=-1;
+      if(p.y<0||p.y>canvas.height) p.dy*=-1;
+    });
+    requestAnimationFrame(draw);
+  })();
+  window.addEventListener('resize', rsz);
+
+  // aurora
+  ['a','b'].forEach(function(k){
+    var el=document.createElement('div'); el.id='p16-aurora-'+k;
+    p16.insertBefore(el, p16.firstChild);
+  });
+
+  // cursor glow
+  var glow=document.createElement('div'); glow.id='p16-glow';
+  p16.insertBefore(glow, p16.firstChild);
+  p16.addEventListener('mousemove',function(e){
+    var r=p16.getBoundingClientRect();
+    var x=((e.clientX-r.left)/r.width*100).toFixed(1);
+    var y=((e.clientY-r.top)/r.height*100).toFixed(1);
+    glow.style.background='radial-gradient(ellipse 45% 50% at '+x+'% '+y+'%, rgba(38,80,240,.2) 0%, transparent 70%)';
+  });
+  p16.addEventListener('mouseleave',function(){ glow.style.background=''; });
+
+  // 水平線
+  var line=document.createElement('div'); line.id='p16-line';
+  p16.appendChild(line);
+
+  /* ── 打字機 ── */
+  var parts = [
+    { text: '「下一個時代，', blue: false },
+    { text: '你想說什麼？', blue: true },
+    { text: '」', blue: false }
+  ];
+  var triggered = false;
+
+  function runTypewriter(){
+    if(triggered) return;
+    triggered = true;
+    h1.style.opacity = '1';
+
+    var cursor = document.createElement('span');
+    cursor.className = 'p15-cursor';
+    h1.appendChild(cursor);
+
+    var allChars = [];
+    parts.forEach(function(p){
+      p.text.split('').forEach(function(ch){ allChars.push({ch:ch,blue:p.blue}); });
+    });
+
+    var i = 0;
+    var interval = setInterval(function(){
+      if(i >= allChars.length){
+        clearInterval(interval);
+        setTimeout(function(){
+          cursor.remove();
+          h1.classList.add('done');
+          if(bottom) bottom.style.opacity = '1';
+          // 水平線展開
+          setTimeout(function(){ line.classList.add('show'); }, 300);
+          // h1 parallax 開啟
+          enableParallax();
+        }, 600);
+        return;
+      }
+      var span = document.createElement('span');
+      if(allChars[i].blue) span.className = 'p15-blue';
+      span.textContent = allChars[i].ch;
+      h1.insertBefore(span, cursor);
+      i++;
+    }, 80);
+  }
+
+  /* ── h1 parallax（打字完成後才啟動）── */
+  function enableParallax(){
+    p16.addEventListener('mousemove', function(e){
+      var r = p16.getBoundingClientRect();
+      var x = (e.clientX - r.left - r.width/2)  / r.width;
+      var y = (e.clientY - r.top  - r.height/2) / r.height;
+      h1.style.transform = 'translate('+(x*20)+'px,'+(y*12)+'px)';
+    });
+    p16.addEventListener('mouseleave', function(){
+      h1.style.transform = '';
+    });
+  }
+
+  var obs = new IntersectionObserver(function(entries){
+    if(entries[0].isIntersecting){ runTypewriter(); obs.unobserve(h1); }
+  }, {threshold:0.3});
+  obs.observe(h1);
+})();
+</script>
+
+<style id="p01-css">
+#p01 {
+  background: radial-gradient(ellipse at 15% 60%, rgba(38,80,240,.1) 0%, transparent 55%),
+              radial-gradient(ellipse at 85% 20%, rgba(38,80,240,.06) 0%, transparent 50%),
+              #0a0a0a;
+}
+.p01-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1);
+}
+.p01-char.show { opacity:1; transform:none; }
+#p01 h1 .blue-word {
+  color: #2650f0;
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1);
+  background: linear-gradient(90deg, #2650f0 30%, #90c0ff 50%, #2650f0 70%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: blue-sweep 3s linear infinite;
+  animation-play-state: paused;
+}
+#p01 h1 .blue-word.show {
+  opacity:1; transform:none;
+  animation-play-state: running;
+}
+@keyframes blue-sweep {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+#p01 .page-num,
+#p01 > .label,
+#p01 > div:not(:first-child),
+#p01 > div[style*="gap:40"] {
+  opacity:0; transform:translateY(14px);
+}
+</style><script id="p01-js">
+(function(){
+  var p01 = document.getElementById('p01');
+  var h1  = p01 && p01.querySelector('h1');
+  if(!h1) return;
+
+  // Split h1: plain chars + keep blue span intact
+  var fragment = document.createDocumentFragment();
+  var delay = 0;
+
+  h1.childNodes.forEach(function(node){
+    if(node.nodeType === 3){ // text
+      node.textContent.split('').forEach(function(ch){
+        if(ch.trim() === ''){
+          var sp = document.createElement('span');
+          sp.innerHTML = '&nbsp;';
+          fragment.appendChild(sp);
+          return;
+        }
+        var s = document.createElement('span');
+        s.className = 'p01-char';
+        s.textContent = ch;
+        s.style.transitionDelay = (delay * 0.07) + 's';
+        fragment.appendChild(s);
+        delay++;
+      });
+    } else if(node.nodeType === 1){
+      // blue span — keep as one word
+      var w = document.createElement('span');
+      w.className = 'blue-word';
+      w.textContent = node.textContent;
+      w.style.transitionDelay = (delay * 0.07) + 's';
+      fragment.appendChild(w);
+      delay++;
+    }
+  });
+  h1.innerHTML = '';
+  h1.appendChild(fragment);
+
+  // Sequential entrance
+  function show(el, delay){
+    if(!el) return;
+    setTimeout(function(){
+      el.style.transition = 'opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1)';
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    }, delay);
+  }
+
+  show(p01.querySelector('.page-num'), 150);
+  show(p01.querySelector('.label'), 350);
+
+  // h1 chars
+  setTimeout(function(){
+    h1.querySelectorAll('.p01-char, .blue-word').forEach(function(c){ c.classList.add('show'); });
+  }, 500);
+
+  // sub text + names
+  var divs = p01.querySelectorAll(':scope > div:not(:first-child)');
+  divs.forEach(function(d, i){
+    show(d, 900 + i * 200);
+  });
+
+  // Mouse parallax on h1
+  p01.addEventListener('mousemove', function(e){
+    var r = p01.getBoundingClientRect();
+    var x = (e.clientX - r.width/2)  / r.width;
+    var y = (e.clientY - r.height/2) / r.height;
+    h1.style.transform = 'translate('+(x*16)+'px,'+(y*10)+'px)';
+  });
+  p01.addEventListener('mouseleave', function(){
+    h1.style.transform = 'translate(0,0)';
+  });
+
+})();
+</script>
+
+<style id="p01-extra-css">
+
+/* ── 背景動態 aurora ── */
+@keyframes p01-aurora1 {
+  0%,100% { transform: translate(0,0) scale(1); }
+  50%      { transform: translate(60px,-40px) scale(1.15); }
+}
+@keyframes p01-aurora2 {
+  0%,100% { transform: translate(0,0) scale(1); }
+  50%      { transform: translate(-50px,50px) scale(1.1); }
+}
+#p01-aurora-a {
+  position:absolute;width:60vw;height:60vh;
+  background:radial-gradient(ellipse, rgba(38,80,240,.12) 0%, transparent 70%);
+  top:10%;left:5%;pointer-events:none;z-index:0;
+  animation: p01-aurora1 8s ease-in-out infinite;
+}
+#p01-aurora-b {
+  position:absolute;width:50vw;height:50vh;
+  background:radial-gradient(ellipse, rgba(38,80,240,.07) 0%, transparent 70%);
+  bottom:15%;right:10%;pointer-events:none;z-index:0;
+  animation: p01-aurora2 11s ease-in-out infinite;
+}
+
+/* ── cursor 光暈 ── */
+#p01-glow {
+  position:absolute;inset:0;pointer-events:none;z-index:0;
+  transition:background .3s;
+}
+
+/* ── 粒子 canvas ── */
+#p01-canvas {
+  position:absolute;inset:0;pointer-events:none;z-index:0;
+  opacity:.6;
+}
+
+/* ── 所有直接子元素在 canvas 之上 ── */
+#p01 > *:not(#p01-canvas):not(#p01-aurora-a):not(#p01-aurora-b):not(#p01-glow) {
+  position:relative;z-index:1;
+}
+
+/* ── 描述文字 hover ── */
+#p01 > div:not([style*="gap:40"]) p {
+  transition:color .35s, letter-spacing .4s;
+  cursor:default;
+}
+#p01 > div:not([style*="gap:40"]) p:hover {
+  color:rgba(255,255,255,.9);
+  letter-spacing:.02em;
+}
+
+/* ── label hover ── */
+#p01 > .label {
+  transition:color .3s, letter-spacing .4s;
+  cursor:default;
+}
+#p01 > .label:hover {
+  color:rgba(255,255,255,.75);
+  letter-spacing:6px;
+}
+
+/* ── 名字 hover ── */
+#p01 [style*="font-size:14px;font-weight:600"] {
+  transition:color .3s, letter-spacing .4s;
+  cursor:default;
+}
+#p01 [style*="font-size:14px;font-weight:600"]:hover {
+  color:#fff !important;
+  letter-spacing:5px;
+}
+
+/* ── 學號 hover ── */
+#p01 [style*="font-size:11px;color:rgba(255,255,255,0.35)"] {
+  transition:color .3s;
+  cursor:default;
+}
+#p01 [style*="font-size:11px;color:rgba(255,255,255,0.35)"]:hover {
+  color:rgba(255,255,255,.6) !important;
+}
+
+/* ── 頁碼 hover ── */
+#p01 .page-num {
+  transition:color .3s, letter-spacing .3s;
+  cursor:default;
+}
+#p01 .page-num:hover {
+  color:#2650f0 !important;
+  letter-spacing:5px;
+}
+
+/* ── 藍色分隔線 pulse ── */
+@keyframes p01-vline-pulse {
+  0%,100%{opacity:.5;} 50%{opacity:1;}
+}
+#p01 [style*="width:1px;height:32px"] {
+  animation:p01-vline-pulse 2s ease-in-out infinite;
+}
+
+</style>
+
+<script id="p01-extra-js">
+(function(){
+  var p01 = document.getElementById('p01');
+  if(!p01) return;
+  p01.style.position = 'relative';
+  p01.style.overflow = 'hidden';
+
+  /* aurora blobs */
+  ['a','b'].forEach(function(k){
+    var el=document.createElement('div');
+    el.id='p01-aurora-'+k;
+    p01.insertBefore(el,p01.firstChild);
+  });
+
+  /* cursor glow */
+  var glow=document.createElement('div');
+  glow.id='p01-glow';
+  p01.insertBefore(glow,p01.firstChild);
+  p01.addEventListener('mousemove',function(e){
+    var r=p01.getBoundingClientRect();
+    var x=((e.clientX-r.left)/r.width*100).toFixed(1);
+    var y=((e.clientY-r.top)/r.height*100).toFixed(1);
+    glow.style.background='radial-gradient(ellipse 40% 45% at '+x+'% '+y+'%, rgba(38,80,240,.18) 0%, transparent 70%)';
+  });
+  p01.addEventListener('mouseleave',function(){ glow.style.background=''; });
+
+  /* particle canvas */
+  var canvas=document.createElement('canvas');
+  canvas.id='p01-canvas';
+  p01.insertBefore(canvas,p01.firstChild);
+  var ctx=canvas.getContext('2d');
+  var pts=[];
+  function rsz(){
+    canvas.width=p01.offsetWidth;
+    canvas.height=p01.offsetHeight;
+  }
+  rsz();
+  for(var i=0;i<70;i++) pts.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*1.4+.3,
+    dx:(Math.random()-.5)*.25,
+    dy:(Math.random()-.5)*.25,
+    o:Math.random()*.45+.05
+  });
+  (function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pts.forEach(function(p){
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(255,255,255,'+p.o+')';
+      ctx.fill();
+      p.x+=p.dx; p.y+=p.dy;
+      if(p.x<0||p.x>canvas.width)  p.dx*=-1;
+      if(p.y<0||p.y>canvas.height) p.dy*=-1;
+    });
+    requestAnimationFrame(draw);
+  })();
+  window.addEventListener('resize',rsz);
+})();
+</script>
+
+
+<style id="marquee-css">
+#p14-marquee { will-change: transform; }
+</style>
+<script id="marquee-js">
+(function(){
+  var mq = document.getElementById('p14-marquee');
+  if(!mq) return;
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    var items = mq.children;
+    var setCount = Math.floor(items.length / 3);
+    var setWidth = 0;
+    for(var i = 0; i < setCount; i++) setWidth += items[i].getBoundingClientRect().width;
+    setWidth += 4 * (setCount - 1); // gaps
+    if(setWidth <= 0) return;
+
+    var pos = 0;
+    var last = null;
+    var pxPerSec = setWidth / 20;
+
+    function tick(ts){
+      if(last !== null){
+        pos += (ts - last) / 1000 * pxPerSec;
+        if(pos >= setWidth) pos -= setWidth;
+        mq.style.transform = 'translateX(-' + pos + 'px)';
+      }
+      last = ts;
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }); });
+})();
+</script>
+<style id="p07-hover">
+#p07 [style*="background:#ede8df"] {
+  transition: transform .4s cubic-bezier(.16,1,.3,1), box-shadow .4s ease;
+  cursor: pointer;
+}
+#p07 [style*="background:#ede8df"]:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 20px 48px rgba(0,0,0,.15);
+}
+#p07 [style*="background:#ede8df"] img {
+  transition: transform .5s cubic-bezier(.16,1,.3,1);
+}
+#p07 [style*="background:#ede8df"]:hover img {
+  transform: scale(1.06) !important;
+}
+</style>
+<style id="p08-hover">
+#p08 [style*="position:relative"][style*="overflow:hidden"] {
+  transition: transform .4s cubic-bezier(.16,1,.3,1), box-shadow .4s ease;
+  cursor: pointer;
+}
+#p08 [style*="position:relative"][style*="overflow:hidden"]:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 20px 48px rgba(0,0,0,.2);
+  z-index: 2;
+}
+#p08 [style*="position:relative"][style*="overflow:hidden"]:hover img {
+  transform: scale(1.06);
+}
+#p08 [style*="position:relative"][style*="overflow:hidden"] img {
+  transition: transform .5s cubic-bezier(.16,1,.3,1);
+}
+</style>
+
+<style id="p09-hover">
+/* 封面圖容器 */
+#p09 [style*="flex:1.1"] {
+  overflow: hidden;
+  border-radius: 2px;
+  position: relative;
+  cursor: pointer;
+  transition: transform .5s cubic-bezier(.16,1,.3,1), box-shadow .5s ease;
+}
+#p09 [style*="flex:1.1"]:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 32px 80px rgba(255,80,180,.25), 0 0 60px rgba(38,80,240,.15);
+}
+#p09 [style*="flex:1.1"] img {
+  transition: transform .6s cubic-bezier(.16,1,.3,1), filter .6s ease;
+  display: block; width: 100%; height: auto;
+}
+#p09 [style*="flex:1.1"]:hover img {
+  transform: scale(1.07);
+  filter: brightness(1.1) saturate(1.2);
+}
+/* 封面圖 hover 光暈遮罩 */
+#p09 [style*="flex:1.1"]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 40% 40%, rgba(255,80,180,.18), transparent 70%);
+  opacity: 0;
+  transition: opacity .5s ease;
+  pointer-events: none;
+}
+#p09 [style*="flex:1.1"]:hover::after {
+  opacity: 1;
+}
+
+/* 右欄條目 */
+#p09 [style*="padding:20px 0"] {
+  transition: background .3s, padding-left .3s;
+  cursor: default;
+}
+#p09 [style*="padding:20px 0"]:hover {
+  background: rgba(38,80,240,.05);
+  padding-left: 16px !important;
+}
+#p09 [style*="padding:20px 0"]:hover [style*="color:#2650f0"] {
+  letter-spacing: 3px;
+}
+#p09 [style*="padding:20px 0"] [style*="color:#2650f0"] {
+  transition: letter-spacing .3s ease;
+}
+
+/* blockquote hover */
+#p09 blockquote {
+  transition: border-left-width .3s, padding-left .3s, color .3s;
+}
+#p09 blockquote:hover {
+  border-left-width: 5px;
+  padding-left: 24px;
+  color: #1a1510 !important;
+}
+
+/* h2 */
+#p09 h2 {
+  transition: letter-spacing .4s cubic-bezier(.16,1,.3,1), color .3s;
+}
+#p09 h2:hover {
+  letter-spacing: .05em;
+  color: #2650f0 !important;
+}
+</style>
+<style id="p11-hover">
+/* 封面圖 */
+#p11 [style*="width:50%"] {
+  transition: transform .5s cubic-bezier(.16,1,.3,1), box-shadow .5s ease;
+  cursor: pointer;
+}
+#p11 [style*="width:50%"]:hover {
+  transform: translateY(-6px) scale(1.04);
+  box-shadow: 0 24px 56px rgba(255,80,180,.2), 0 0 40px rgba(38,80,240,.1);
+}
+#p11 [style*="width:50%"] img {
+  transition: transform .6s cubic-bezier(.16,1,.3,1), filter .6s;
+}
+#p11 [style*="width:50%"]:hover img {
+  transform: scale(1.06);
+  filter: brightness(1.08) saturate(1.15);
+}
+
+/* 四個層次條目 */
+#p11 [style*="display:flex;gap:20px;align-items:flex-start;padding:20px 0"] {
+  transition: background .3s, padding-left .3s, transform .3s;
+  cursor: default;
+}
+#p11 [style*="display:flex;gap:20px;align-items:flex-start;padding:20px 0"]:hover {
+  background: rgba(38,80,240,.05);
+  padding-left: 14px !important;
+}
+
+/* 數字圓圈 */
+#p11 [style*="border:1.5px solid #2650f0;border-radius:50%"] {
+  transition: background .3s, color .3s, transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s;
+}
+#p11 [style*="display:flex;gap:20px;align-items:flex-start;padding:20px 0"]:hover [style*="border:1.5px solid #2650f0;border-radius:50%"] {
+  background: #2650f0;
+  color: #fff !important;
+  transform: scale(1.2) rotate(8deg);
+  box-shadow: 0 4px 16px rgba(38,80,240,.35);
+}
+
+/* 標題 bold */
+#p11 [style*="font-weight:700;font-size:15px"] {
+  transition: color .3s, letter-spacing .3s;
+}
+#p11 [style*="display:flex;gap:20px;align-items:flex-start;padding:20px 0"]:hover [style*="font-weight:700;font-size:15px"] {
+  color: #2650f0 !important;
+  letter-spacing: .02em;
+}
+</style>
+
+<style id="p12-css">
+#p12 { color: #1a1510; }
+#p12 h2 { color: #1a1510; }
+#p12 h3 { color: #1a1510; }
+#p12 p { color: #6a6058; }
+#p12 .label { color: #9a9088; }
+#p12 .page-num { color: #bbb; }
+#p12 .stat-num { color: #2650f0; }
+#p12 .stat-label { color: #6a6058; }
+#p12 blockquote { color: #3a3028; border-left-color: #2650f0; }
+#p12 [style*="font-style: italic"] { color: #9a9088; }
+
+/* Grid */
+#p12 .grid-2 { background: #D8D0C4; gap: 1px; }
+#p12 .grid-cell {
+  background: #EDEAE0 !important;
+  border: 1px solid #D8D0C4;
+  transition: background .35s, border-color .35s, transform .4s cubic-bezier(.16,1,.3,1), box-shadow .4s;
+  cursor: default;
+}
+#p12 .grid-cell:hover {
+  background: rgba(38,80,240,.07) !important;
+  border-color: rgba(38,80,240,.4) !important;
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 16px 40px rgba(38,80,240,.1);
+  z-index: 2;
+}
+#p12 .grid-cell h3 { color: #1a1510; font-size:15px; transition: color .3s, letter-spacing .3s; }
+#p12 .grid-cell p { color: #6a6058; font-size:13px; transition: color .3s; }
+#p12 .grid-cell:hover h3 { color: #2650f0; letter-spacing: .03em; }
+#p12 .grid-cell:hover p { color: #3a3028; }
+
+/* emoji bounce */
+@keyframes emoji-bounce {
+  0%,100% { transform: translateY(0) rotate(0); }
+  30% { transform: translateY(-8px) rotate(-8deg); }
+  60% { transform: translateY(-4px) rotate(6deg); }
+}
+#p12 .grid-cell [style*="font-size:24px"] {
+  display: inline-block;
+  transition: transform .3s;
+}
+#p12 .grid-cell:hover [style*="font-size:24px"] {
+  animation: emoji-bounce .6s ease forwards;
+}
+
+/* stat number 脈衝 */
+@keyframes stat-pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+#p12 .stat-num:hover {
+  animation: stat-pulse .5s ease;
+  cursor: default;
+}
+
+/* 37× 底部的文字 hover */
+#p12 [style*="color:#2650f0"] {
+  transition: letter-spacing .3s;
+}
+#p12 [style*="color:#2650f0"]:hover {
+  letter-spacing: .05em;
+}
+
+<style id="p12-anim">
+#p12 .p12-el {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);
+}
+#p12 .p12-el.show { opacity: 1; transform: none; }
+</style>
+<script id="p12-js">
+(function(){
+  var p12 = document.getElementById('p12');
+  if(!p12) return;
+  var targets = [
+    p12.querySelector('.page-num'),
+    p12.querySelector('.label'),
+    p12.querySelector('h2'),
+    p12.querySelector('p[style*="color:#2650f0"]'),
+    p12.querySelector('[style*="width:50%"]'),
+    p12.querySelector('.cols > .col:last-child'),
+    p12.querySelector('blockquote'),
+  ];
+  targets.forEach(function(el, i){
+    if(!el) return;
+    el.classList.add('p12-el');
+    el.style.transitionDelay = (i * 0.12) + 's';
+  });
+  var triggered = false;
+  var obs = new IntersectionObserver(function(e){
+    if(!e[0].isIntersecting || triggered) return;
+    triggered = true;
+    p12.querySelectorAll('.p12-el').forEach(function(el){ el.classList.add('show'); });
+  }, {threshold: 0.15});
+  obs.observe(p12);
+})();
+</script>
+
+<style id="p12-extra-hover">
+/* === 標題：磁力吸引 cursor 效果（JS控制），加發光 */
+#p12 h2 {
+  will-change: transform;
+  transition: background-size .45s cubic-bezier(.16,1,.3,1), color .3s, text-shadow .3s;
+}
+#p12 h2:hover {
+  text-shadow: 0 0 40px rgba(38,80,240,.25);
+}
+
+/* 頁碼 hover：上飄 */
+#p12 .page-num {
+  transition: color .3s, transform .3s, letter-spacing .3s;
+  cursor: default;
+}
+#p12 .page-num:hover {
+  color: #2650f0;
+  transform: translateX(4px);
+  letter-spacing: 5px;
+}
+
+/* label hover */
+#p12 .label {
+  transition: color .3s, letter-spacing .3s;
+  cursor: default;
+}
+#p12 .label:hover {
+  color: #2650f0;
+  letter-spacing: 6px;
+}
+
+/* 右欄 label */
+#p12 .col:last-child .label {
+  transition: color .3s, letter-spacing .3s;
+  cursor: default;
+}
+#p12 .col:last-child .label:hover {
+  color: #2650f0;
+  letter-spacing: 6px;
+}
+
+/* 圓圈：pulse ring 動畫 */
+@keyframes p12-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(38,80,240,.5); }
+  70%  { box-shadow: 0 0 0 10px rgba(38,80,240,0); }
+  100% { box-shadow: 0 0 0 0 rgba(38,80,240,0); }
+}
+#p12 [style*="display:flex;gap:20px;align-items:flex-start;padding:20px 0"]:hover [style*="width:32px;height:32px"] {
+  animation: p12-ring .6s ease forwards;
+}
+
+/* 小說明文字 hover：顏色加深 */
+#p12 [style*="font-size:13px;color:#6b6358"] {
+  transition: color .3s, transform .3s;
+}
+#p12 [style*="display:flex;gap:20px;align-items:flex-start;padding:20px 0"]:hover [style*="font-size:13px;color:#6b6358"] {
+  color: #3a3028 !important;
+  transform: translateX(2px);
+}
+
+/* Stefan 署名 hover */
+#p12 [style*="font-size:12px;color:#9a9088"] {
+  transition: color .3s, letter-spacing .3s;
+  cursor: default;
+}
+#p12 [style*="font-size:12px;color:#9a9088"]:hover {
+  color: #2650f0;
+  letter-spacing: 2px;
+}
+
+/* 最後一句小字 hover */
+#p12 [style*="font-size:13px;color:#6b6358;margin:0"] {
+  transition: color .3s, transform .3s;
+  cursor: default;
+}
+#p12 [style*="font-size:13px;color:#6b6358;margin:0"]:hover {
+  color: #1a1510;
+  transform: translateX(6px);
+}
+
+/* 當 Gaga 那行文字 hover */
+#p12 p[style*="max-width:none"] {
+  transition: color .3s;
+  cursor: default;
+}
+#p12 p[style*="max-width:none"]:hover {
+  color: #3a3028;
+}
+
+/* 圖片 3D tilt — JS 控制，CSS 只定義 transition */
+#p12 [style*="width:50%"] {
+  transform-style: preserve-3d;
+  transition: transform .35s cubic-bezier(.16,1,.3,1), box-shadow .4s ease;
+}
+
+/* 引言區塊整體 hover：微微上浮 */
+#p12 [style*="border-top:1px solid #D8D0C4;padding-top:20px"] {
+  transition: transform .4s cubic-bezier(.16,1,.3,1), background .3s;
+  cursor: default;
+  border-radius: 4px;
+}
+#p12 [style*="border-top:1px solid #D8D0C4;padding-top:20px"]:hover {
+  transform: translateY(-4px);
+  background: rgba(38,80,240,.03);
+}
+
+/* 四個列表分隔線 hover glow */
+@keyframes p12-border-glow {
+  0%,100% { border-color: #D8D0C4; }
+  50%      { border-color: rgba(38,80,240,.4); }
+}
+#p12 [style*="display:flex;gap:20px;align-items:flex-start;padding:20px 0"]:hover {
+  animation: p12-border-glow .6s ease;
+}
+</style>
+
+<script id="p12-tilt-js">
+(function(){
+  var p12 = document.getElementById('p12');
+  if(!p12) return;
+
+  /* 圖片 3D tilt */
+  var img = p12.querySelector('[style*="width:50%"]');
+  if(img){
+    img.addEventListener('mousemove', function(e){
+      var r = img.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width  - 0.5;
+      var y = (e.clientY - r.top)  / r.height - 0.5;
+      img.style.transform = 'perspective(600px) rotateY('+(x*14)+'deg) rotateX('+(-y*10)+'deg) translateY(-4px) scale(1.02)';
+      img.style.boxShadow = '0 20px 50px rgba(38,80,240,.18)';
+    });
+    img.addEventListener('mouseleave', function(){
+      img.style.transform = '';
+      img.style.boxShadow = '';
+    });
+  }
+
+  /* 標題磁力 cursor 跟隨 */
+  var h2 = p12.querySelector('h2');
+  if(h2){
+    h2.addEventListener('mousemove', function(e){
+      var r = h2.getBoundingClientRect();
+      var x = (e.clientX - r.left - r.width/2)  * 0.06;
+      var y = (e.clientY - r.top  - r.height/2) * 0.1;
+      h2.style.transform = 'translate('+x+'px,'+y+'px)';
+    });
+    h2.addEventListener('mouseleave', function(){
+      h2.style.transform = '';
+    });
+  }
+
+  /* 四個層次列：hover 時其他列微微淡出 */
+  var rows = p12.querySelectorAll('[style*="display:flex;gap:20px;align-items:flex-start;padding:20px 0"]');
+  rows.forEach(function(row){
+    row.addEventListener('mouseenter', function(){
+      rows.forEach(function(r){
+        if(r !== row) r.style.opacity = '0.45';
+      });
+    });
+    row.addEventListener('mouseleave', function(){
+      rows.forEach(function(r){ r.style.opacity = ''; });
+    });
+  });
+})();
+</script>
+<style id="p13-hover">
+
+/* ── 基本文字顏色修正（深色背景）── */
+#p13 { color: #e8e2d8; }
+#p13 h2 { color: #fff; }
+#p13 .label { color: rgba(255,255,255,.45); }
+#p13 .page-num { color: rgba(255,255,255,.3); }
+#p13 .stat-num { color: #2650f0; }
+#p13 .stat-label { color: rgba(255,255,255,.6); }
+#p13 p { color: rgba(255,255,255,.65); }
+#p13 .blue { color: #6888ff; }
+#p13 p[style*="font-style: italic"] { color: rgba(255,255,255,.35); }
+
+/* ── Grid 四格：玻璃深色風格 ── */
+#p13 .grid-2 {
+  background: transparent;
+  gap: 12px;
+}
+#p13 .grid-cell {
+  background: rgba(255,255,255,.06) !important;
+  border: 1px solid rgba(255,255,255,.1);
+  backdrop-filter: blur(10px);
+  border-radius: 6px;
+  padding: 24px 20px;
+  transition: background .35s, border-color .35s, transform .4s cubic-bezier(.16,1,.3,1), box-shadow .4s;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+#p13 .grid-cell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(38,80,240,.15) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity .4s;
+}
+#p13 .grid-cell:hover {
+  background: rgba(38,80,240,.18) !important;
+  border-color: rgba(38,80,240,.55) !important;
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(38,80,240,.25);
+}
+#p13 .grid-cell:hover::before { opacity: 1; }
+
+#p13 .grid-cell h3 {
+  color: #fff;
+  font-size: 15px;
+  transition: letter-spacing .3s;
+}
+#p13 .grid-cell p {
+  color: rgba(255,255,255,.5);
+  font-size: 13px;
+  transition: color .3s;
+}
+#p13 .grid-cell:hover h3 { letter-spacing: .04em; }
+#p13 .grid-cell:hover p { color: rgba(255,255,255,.85); }
+
+/* emoji bounce */
+@keyframes p13-emoji-pop {
+  0%   { transform: scale(1) rotate(0deg); }
+  40%  { transform: scale(1.35) rotate(-10deg); }
+  70%  { transform: scale(1.15) rotate(6deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+#p13 .grid-cell [style*="font-size: 24px"],
+#p13 .grid-cell [style*="font-size:24px"] {
+  display: block;
+  transform-origin: center center;
+  will-change: transform;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+#p13 .grid-cell:hover [style*="font-size: 24px"],
+#p13 .grid-cell:hover [style*="font-size:24px"] {
+  animation: p13-emoji-pop .5s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+/* hover 其他格淡出 — 由 JS 控制 */
+
+/* ── 37× hover：pulse glow ── */
+@keyframes p13-stat-glow {
+  0%,100% { text-shadow: none; }
+  50%      { text-shadow: 0 0 40px rgba(38,80,240,.6), 0 0 80px rgba(38,80,240,.3); }
+}
+#p13 .stat-num {
+  transition: transform .3s cubic-bezier(.16,1,.3,1);
+  cursor: default;
+  display: inline-block;
+}
+#p13 .stat-num:hover {
+  animation: p13-stat-glow 1s ease infinite;
+  transform: scale(1.04);
+}
+
+/* ── h2 title hover ── */
+#p13 h2 {
+  transition: letter-spacing .4s cubic-bezier(.16,1,.3,1), text-shadow .3s;
+  cursor: default;
+}
+#p13 h2:hover {
+  letter-spacing: .02em;
+  text-shadow: 0 0 50px rgba(255,255,255,.3);
+}
+
+/* ── label hover ── */
+#p13 .label {
+  transition: color .3s, letter-spacing .3s;
+  cursor: default;
+}
+#p13 .label:hover {
+  color: rgba(255,255,255,.8);
+  letter-spacing: 6px;
+}
+
+/* ── 底部引言 hover ── */
+#p13 p[style*="font-style: italic"] {
+  transition: color .4s, letter-spacing .4s, transform .4s;
+  cursor: default;
+}
+#p13 p[style*="font-style: italic"]:hover {
+  color: rgba(255,255,255,.7) !important;
+  letter-spacing: .03em;
+  transform: translateX(8px);
+}
+
+/* ── 左欄 p 文字 hover ── */
+#p13 .col p {
+  transition: color .3s;
+  cursor: default;
+}
+#p13 .col p:hover { color: rgba(255,255,255,.9); }
+
+/* ── scroll 進場動態 ── */
+#p13 .p13-el {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);
+}
+#p13 .p13-el.show { opacity: 1; transform: none; }
+
+/* grid 格子進場：從下方彈入 */
+#p13 .p13-cell {
+  opacity: 0;
+  transform: translateY(30px) scale(.95);
+  transition: opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1);
+}
+#p13 .p13-cell.show { opacity: 1; transform: none; }
+
+</style>
+
+<script id="p13-js">
+(function(){
+  var p13 = document.getElementById('p13');
+  if(!p13) return;
+
+  /* 進場 */
+  var els = [
+    p13.querySelector('.page-num'),
+    p13.querySelector('.label'),
+    p13.querySelector('h2'),
+    p13.querySelector('.stat-num'),
+    p13.querySelector('.stat-label'),
+    p13.querySelector('.col p'),
+    p13.querySelector('p[style*="font-style: italic"]'),
+  ];
+  els.forEach(function(el, i){
+    if(!el) return;
+    el.classList.add('p13-el');
+    el.style.transitionDelay = (i * 0.1) + 's';
+  });
+
+  /* grid 格子 */
+  var cells = p13.querySelectorAll('.grid-cell');
+  cells.forEach(function(c, i){
+    c.classList.add('p13-cell');
+    c.style.transitionDelay = (0.4 + i * 0.12) + 's';
+  });
+
+  var triggered = false;
+  var obs = new IntersectionObserver(function(e){
+    if(!e[0].isIntersecting || triggered) return;
+    triggered = true;
+    p13.querySelectorAll('.p13-el, .p13-cell').forEach(function(el){ el.classList.add('show'); });
+  }, {threshold: 0.12});
+  obs.observe(p13);
+
+  /* hover 某格 → 其他格淡出 */
+  cells.forEach(function(cell){
+    cell.addEventListener('mouseenter', function(){
+      cells.forEach(function(c){ if(c !== cell) c.style.opacity = '0.4'; });
+    });
+    cell.addEventListener('mouseleave', function(){
+      cells.forEach(function(c){ c.style.opacity = ''; });
+    });
+  });
+})();
+</script>
+
+<style id="p11-anim">
+#p11 {
+  background: radial-gradient(ellipse at 10% 60%, rgba(38,80,240,.1) 0%, transparent 55%), #0a0a0a;
+}
+#p11 .p11-el {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);
+}
+#p11 .p11-el.show { opacity: 1; transform: none; }
+#p11 .p11-item {
+  transition: color .3s, letter-spacing .3s;
+}
+#p11 .p11-item:hover { color: #2650f0 !important; letter-spacing: 4px; }
+#p11 .p11-divider {
+  max-width: 0;
+  overflow: hidden;
+  transition: max-width 1s cubic-bezier(.16,1,.3,1);
+}
+#p11 .p11-divider.show { max-width: 100%; }
+</style><script id="p11-js">
+(function(){
+  var p11 = document.getElementById('p11');
+  if(!p11) return;
+
+  // Mark elements for animation
+  var els = [
+    p11.querySelector('[style*="width:48px"]'),
+    p11.querySelector('.label'),
+    p11.querySelector('h1'),
+    p11.querySelector('p'),
+    p11.querySelector('[style*="display:flex;gap:32px"]'),
+  ];
+  els.forEach(function(el, i){
+    if(!el) return;
+    el.classList.add('p11-el');
+    el.style.transitionDelay = (i * 0.15) + 's';
+  });
+
+  // Mark items for hover
+  p11.querySelectorAll('[style*="font-size:13px;color:rgba(255,255,255,.3)"]').forEach(function(el){
+    el.classList.add('p11-item');
+  });
+
+  var triggered = false;
+  var obs = new IntersectionObserver(function(e){
+    if(!e[0].isIntersecting || triggered) return;
+    triggered = true;
+    p11.querySelectorAll('.p11-el').forEach(function(el){ el.classList.add('show'); });
+  }, {threshold: 0.2});
+  obs.observe(p11);
+})();
+</script>
+
+<style id="p11-extra">
+
+/* ── 背景：動態 aurora 光暈 ── */
+#p11 {
+  overflow: hidden;
+  position: relative;
+}
+#p11-aurora {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+#p11 > * { position: relative; z-index: 1; }
+
+/* ── 藍線：從左擴張 + pulse ── */
+@keyframes p11-line-pulse {
+  0%,100% { opacity: 1; box-shadow: none; }
+  50%      { opacity: .7; box-shadow: 0 0 16px rgba(38,80,240,.6); }
+}
+#p11 [style*="width:48px;height:3px"] {
+  animation: p11-line-pulse 2.5s ease-in-out infinite;
+  transition: width .5s cubic-bezier(.16,1,.3,1);
+  cursor: default;
+}
+#p11 [style*="width:48px;height:3px"]:hover {
+  width: 120px !important;
+}
+
+/* ── h1 磁力追蹤（JS控制），加 text-shadow glow ── */
+#p11 h1 {
+  transition: text-shadow .4s;
+  cursor: default;
+  will-change: transform;
+}
+#p11 h1:hover {
+  text-shadow: 0 0 60px rgba(38,80,240,.2);
+}
+
+/* ── 藍字：shimmer 掃光 ── */
+@keyframes p11-shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+#p11 .blue {
+  background: linear-gradient(90deg, #2650f0 30%, #88aaff 50%, #2650f0 70%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: p11-shimmer 3.5s linear infinite;
+}
+
+/* ── 描述段落：hover 變亮 ── */
+#p11 p {
+  transition: color .4s;
+  cursor: default;
+}
+#p11 p:hover { color: rgba(255,255,255,.85) !important; }
+
+/* ── 底部三 tag：hover 展開 ── */
+.p11-tag {
+  transition: color .3s, letter-spacing .3s, background .3s, padding .3s;
+  padding: 4px 8px;
+  border-radius: 3px;
+  cursor: default;
+  white-space: nowrap;
+}
+.p11-tag:hover {
+  color: #fff !important;
+  letter-spacing: 3px;
+  background: rgba(38,80,240,.25);
+}
+
+/* ── 粒子 canvas ── */
+#p11-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .5;
+}
+
+/* ── label hover ── */
+#p11 .label {
+  transition: color .3s, letter-spacing .4s;
+  cursor: default;
+}
+#p11 .label:hover {
+  color: rgba(255,255,255,.7);
+  letter-spacing: 6px;
+}
+
+</style>
+
+<script id="p11-extra-js">
+(function(){
+  var p11 = document.getElementById('p11');
+  if(!p11) return;
+
+  /* ── 1. 粒子 canvas ── */
+  var canvas = document.createElement('canvas');
+  canvas.id = 'p11-canvas';
+  p11.insertBefore(canvas, p11.firstChild);
+  var ctx = canvas.getContext('2d');
+  var particles = [];
+  function resize(){
+    canvas.width  = p11.offsetWidth;
+    canvas.height = p11.offsetHeight;
+  }
+  resize();
+  for(var i=0;i<55;i++){
+    particles.push({
+      x: Math.random()*canvas.width,
+      y: Math.random()*canvas.height,
+      r: Math.random()*1.8+.4,
+      dx: (Math.random()-.5)*.35,
+      dy: (Math.random()-.5)*.35,
+      o: Math.random()*.5+.1
+    });
+  }
+  function drawParticles(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(function(p){
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = 'rgba(38,80,240,'+p.o+')';
+      ctx.fill();
+      p.x += p.dx; p.y += p.dy;
+      if(p.x<0||p.x>canvas.width)  p.dx*=-1;
+      if(p.y<0||p.y>canvas.height) p.dy*=-1;
+    });
+    requestAnimationFrame(drawParticles);
+  }
+  drawParticles();
+
+  /* ── 2. 背景光暈跟 cursor ── */
+  var aurora = document.createElement('div');
+  aurora.id = 'p11-aurora';
+  aurora.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:0;transition:background .25s ease;';
+  p11.insertBefore(aurora, p11.firstChild);
+  p11.addEventListener('mousemove', function(e){
+    var r = p11.getBoundingClientRect();
+    var x = ((e.clientX - r.left) / r.width  * 100).toFixed(1);
+    var y = ((e.clientY - r.top)  / r.height * 100).toFixed(1);
+    aurora.style.background =
+      'radial-gradient(ellipse 55% 55% at '+x+'% '+y+'%, rgba(38,80,240,.13) 0%, transparent 70%)';
+  });
+  p11.addEventListener('mouseleave', function(){
+    aurora.style.background = 'radial-gradient(ellipse at 10% 60%, rgba(38,80,240,.1) 0%, transparent 55%)';
+  });
+
+  /* ── 3. h1 磁力追蹤 ── */
+  var h1 = p11.querySelector('h1');
+  if(h1){
+    h1.addEventListener('mousemove', function(e){
+      var r = h1.getBoundingClientRect();
+      var x = (e.clientX - r.left - r.width/2)  * 0.05;
+      var y = (e.clientY - r.top  - r.height/2) * 0.08;
+      h1.style.transform = 'translate('+x+'px,'+y+'px)';
+    });
+    h1.addEventListener('mouseleave', function(){
+      h1.style.transform = '';
+    });
+  }
+
+  /* ── 4. 三個 tag 加 class ── */
+  p11.querySelectorAll('[style*="font-size:13px;color:rgba(255,255,255,.3)"]').forEach(function(el){
+    el.classList.add('p11-tag');
+  });
+
+  /* ── 5. tag hover → 其他淡出 ── */
+  var tags = p11.querySelectorAll('.p11-tag');
+  tags.forEach(function(t){
+    t.addEventListener('mouseenter', function(){
+      tags.forEach(function(o){ if(o!==t) o.style.opacity='.3'; });
+    });
+    t.addEventListener('mouseleave', function(){
+      tags.forEach(function(o){ o.style.opacity=''; });
+    });
+  });
+
+  window.addEventListener('resize', resize);
+})();
+</script>
+
+<style id="p02-css">
+
+/* ── 進場動態 ── */
+#p02 .p02-el {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1);
+}
+#p02 .p02-el.show { opacity: 1; transform: none; }
+
+/* ── 藍線：從 0 展開 + pulse ── */
+@keyframes p02-line-pulse {
+  0%,100% { box-shadow: none; opacity: 1; }
+  50%      { box-shadow: 0 0 18px rgba(38,80,240,.7); opacity: .8; }
+}
+#p02 [style*="width:48px;height:3px"] {
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform .8s cubic-bezier(.16,1,.3,1) .1s;
+}
+#p02 [style*="width:48px;height:3px"].line-show {
+  transform: scaleX(1);
+  animation: p02-line-pulse 2.8s ease-in-out infinite .9s;
+}
+#p02 [style*="width:48px;height:3px"]:hover {
+  width: 110px !important;
+}
+
+/* ── 大引言：逐字 shimmer 掃光 ── */
+@keyframes p02-shimmer {
+  0%   { background-position: -300% center; }
+  100% { background-position: 300% center; }
+}
+#p02 blockquote {
+  transition: letter-spacing .5s cubic-bezier(.16,1,.3,1);
+  cursor: default;
+}
+#p02 blockquote:hover {
+  letter-spacing: .01em;
+}
+
+/* ── 藍色那行 shimmer ── */
+#p02 blockquote span[style*="color:#2650f0"] {
+  background: linear-gradient(90deg,#2650f0 25%,#88aaff 50%,#2650f0 75%);
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: p02-shimmer 4s linear infinite;
+  display: inline;
+}
+
+/* ── 署名 hover ── */
+#p02 [style*="font-size:15px;font-weight:700"] {
+  transition: letter-spacing .4s, color .3s;
+  cursor: default;
+}
+#p02 [style*="font-size:15px;font-weight:700"]:hover {
+  letter-spacing: 5px;
+  color: #2650f0 !important;
+}
+#p02 [style*="font-size:12px;color:rgba(255,255,255,0.4)"] {
+  transition: color .3s, letter-spacing .3s;
+  cursor: default;
+}
+#p02 [style*="font-size:12px;color:rgba(255,255,255,0.4)"]:hover {
+  color: rgba(255,255,255,.75) !important;
+  letter-spacing: 4px;
+}
+
+/* ── 頁碼 hover ── */
+#p02 .page-num {
+  transition: color .3s, letter-spacing .3s, transform .3s;
+  cursor: default;
+}
+#p02 .page-num:hover {
+  color: #2650f0 !important;
+  letter-spacing: 5px;
+  transform: translateX(4px);
+}
+
+/* ── 垂直分隔線：高度動態 ── */
+#p02 [style*="width:1px;height:40px"] {
+  transform-origin: top;
+  transform: scaleY(0);
+  transition: transform .6s cubic-bezier(.16,1,.3,1) .8s;
+}
+#p02 [style*="width:1px;height:40px"].line-show {
+  transform: scaleY(1);
+}
+
+/* ── 背景跟 cursor 的光暈 ── */
+#p02-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition: background .3s ease;
+}
+#p02 { overflow: hidden; position: relative; }
+#p02 > * { position: relative; z-index: 1; }
+
+/* ── 浮動粒子 canvas ── */
+#p02-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .4;
+}
+
+</style>
+
+<script id="p02-js">
+(function(){
+  var p02 = document.getElementById('p02');
+  if(!p02) return;
+
+  /* 粒子 */
+  var canvas = document.createElement('canvas');
+  canvas.id = 'p02-canvas';
+  p02.insertBefore(canvas, p02.firstChild);
+  var ctx = canvas.getContext('2d');
+  var pts = [];
+  function rsz(){
+    canvas.width  = p02.offsetWidth;
+    canvas.height = p02.offsetHeight;
+  }
+  rsz();
+  for(var i=0;i<40;i++) pts.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*1.6+.3,
+    dx:(Math.random()-.5)*.3,
+    dy:(Math.random()-.5)*.3,
+    o:Math.random()*.4+.08
+  });
+  (function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pts.forEach(function(p){
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(38,80,240,'+p.o+')';
+      ctx.fill();
+      p.x+=p.dx; p.y+=p.dy;
+      if(p.x<0||p.x>canvas.width) p.dx*=-1;
+      if(p.y<0||p.y>canvas.height) p.dy*=-1;
+    });
+    requestAnimationFrame(draw);
+  })();
+
+  /* 光暈追蹤 */
+  var glow = document.createElement('div');
+  glow.id = 'p02-glow';
+  p02.insertBefore(glow, p02.firstChild);
+  p02.addEventListener('mousemove', function(e){
+    var r = p02.getBoundingClientRect();
+    var x = ((e.clientX-r.left)/r.width*100).toFixed(1);
+    var y = ((e.clientY-r.top)/r.height*100).toFixed(1);
+    glow.style.background =
+      'radial-gradient(ellipse 50% 60% at '+x+'% '+y+'%, rgba(38,80,240,.12) 0%, transparent 70%)';
+  });
+  p02.addEventListener('mouseleave', function(){
+    glow.style.background = '';
+  });
+
+  /* 進場動態 */
+  var lineH = p02.querySelector('[style*="width:48px;height:3px"]');
+  var bq    = p02.querySelector('blockquote');
+  var sig   = p02.querySelector('[style*="display:flex;align-items:center;gap:20px"]');
+  var vline = p02.querySelector('[style*="width:1px;height:40px"]');
+  var num   = p02.querySelector('.page-num');
+  var els   = [num, lineH, bq, sig];
+
+  els.forEach(function(el, i){
+    if(!el) return;
+    el.classList.add('p02-el');
+    el.style.transitionDelay = (i * 0.16) + 's';
+  });
+
+  /* 引言磁力 */
+  if(bq){
+    bq.addEventListener('mousemove', function(e){
+      var r = bq.getBoundingClientRect();
+      var x = (e.clientX-r.left-r.width/2)*.04;
+      var y = (e.clientY-r.top-r.height/2)*.06;
+      bq.style.transform = 'translate('+x+'px,'+y+'px)';
+    });
+    bq.addEventListener('mouseleave', function(){
+      bq.style.transform = '';
+    });
+  }
+
+  var triggered = false;
+  var obs = new IntersectionObserver(function(e){
+    if(!e[0].isIntersecting||triggered) return;
+    triggered = true;
+    els.forEach(function(el){ if(el) el.classList.add('show'); });
+    setTimeout(function(){
+      if(lineH) lineH.classList.add('line-show');
+      if(vline) vline.classList.add('line-show');
+    }, 200);
+  }, {threshold: 0.15});
+  obs.observe(p02);
+
+  window.addEventListener('resize', rsz);
+})();
+</script>
+
+
+<style id="p04-css">
+
+/* ── cursor 光暈 ── */
+#p04-glow {
+  position: absolute; inset: 0;
+  pointer-events: none; z-index: 1;
+  transition: background .3s ease;
+}
+
+/* ── 三層疊字進場 ── */
+#p04-e1, #p04-e2, #p04-e3 {
+  opacity: 0;
+  transition: opacity 1s cubic-bezier(.16,1,.3,1), transform 1s cubic-bezier(.16,1,.3,1);
+}
+#p04-e1 { transform: translateY(-50px); }
+#p04-e2 { transform: translateY(-25px); }
+#p04-e3 { transform: translateY(50px);  }
+#p04-e1.show { opacity: 1; transform: translateY(-12px); }
+#p04-e2.show { opacity: 1; transform: translateY(2px);   }
+#p04-e3.show { opacity: 1; transform: translateY(16px);  }
+
+/* hover 各層 */
+#p04-e1:hover { filter: blur(2px); opacity: .06 !important; transition: filter .3s, opacity .3s; }
+#p04-e2:hover { filter: blur(1px); opacity: .2  !important; transition: filter .3s, opacity .3s; }
+#p04-e3:hover { text-shadow: 0 0 60px rgba(255,255,255,.4); }
+
+/* ── 底部 bar 進場 ── */
+#p04-bar {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);
+}
+#p04-bar.show { opacity: 1; transform: none; }
+
+/* ── 藍色分隔線展開 ── */
+#p04-vline {
+  transform-origin: top;
+  transform: scaleY(0);
+  transition: transform .7s cubic-bezier(.16,1,.3,1);
+}
+#p04-vline.show { transform: scaleY(1); }
+
+/* ── 答案藏在設計裡 ── */
+#p04-answer {
+  color: #fff;
+  transition: color .35s, letter-spacing .4s cubic-bezier(.16,1,.3,1);
+  cursor: default;
+}
+#p04-answer:hover {
+  color: #2650f0;
+  letter-spacing: .05em;
+}
+
+/* ── 左側小字 hover ── */
+#p04-bar p {
+  transition: color .35s; cursor: default;
+}
+#p04-bar p:hover { color: rgba(255,255,255,.75) !important; }
+
+/* ── 頁碼 hover ── */
+#p04 .page-num { transition: color .3s, letter-spacing .3s; cursor: default; }
+#p04 .page-num:hover { color: #2650f0 !important; letter-spacing: 5px; }
+
+</style>
+
+<script id="p04-js">
+(function(){
+  var p04 = document.getElementById('p04');
+  if(!p04) return;
+
+  /* cursor 光暈 */
+  var glow = document.createElement('div');
+  glow.id = 'p04-glow';
+  p04.insertBefore(glow, p04.firstChild);
+  p04.addEventListener('mousemove', function(e){
+    var r = p04.getBoundingClientRect();
+    var x = ((e.clientX-r.left)/r.width*100).toFixed(1);
+    var y = ((e.clientY-r.top)/r.height*100).toFixed(1);
+    glow.style.background = 'radial-gradient(ellipse 50% 55% at '+x+'% '+y+'%, rgba(38,80,240,.15) 0%, transparent 70%)';
+  });
+  p04.addEventListener('mouseleave', function(){ glow.style.background=''; });
+
+  /* parallax 視差 */
+  var wrap = document.getElementById('p04-wrap');
+  if(wrap){
+    p04.addEventListener('mousemove', function(e){
+      var r = p04.getBoundingClientRect();
+      var x = (e.clientX - r.left - r.width/2)  / r.width;
+      var y = (e.clientY - r.top  - r.height/2) / r.height;
+      wrap.style.transform = 'translate('+(x*20)+'px,'+(y*12)+'px)';
+    });
+    p04.addEventListener('mouseleave', function(){ wrap.style.transform = ''; });
+  }
+
+  /* 進場 */
+  var e1 = document.getElementById('p04-e1');
+  var e2 = document.getElementById('p04-e2');
+  var e3 = document.getElementById('p04-e3');
+  var bar = document.getElementById('p04-bar');
+  var vl  = document.getElementById('p04-vline');
+
+  var triggered = false;
+  var obs = new IntersectionObserver(function(entries){
+    if(!entries[0].isIntersecting || triggered) return;
+    triggered = true;
+    setTimeout(function(){ if(e1) e1.classList.add('show'); }, 0);
+    setTimeout(function(){ if(e2) e2.classList.add('show'); }, 160);
+    setTimeout(function(){ if(e3) e3.classList.add('show'); }, 320);
+    setTimeout(function(){ if(bar) bar.classList.add('show'); }, 520);
+    setTimeout(function(){ if(vl)  vl.classList.add('show');  }, 750);
+  }, {threshold: 0.1});
+  obs.observe(p04);
+})();
+</script>
+
+<style id="p05-anim">
+
+/* ── 進場：各元素淡入 ── */
+#p05 .p05-el {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .85s cubic-bezier(.16,1,.3,1), transform .85s cubic-bezier(.16,1,.3,1);
+}
+#p05 .p05-el.show { opacity: 1; transform: none; }
+
+/* ── 時間軸：年份從左滑入 ── */
+#p05 .tl-year {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1), color .3s, letter-spacing .3s;
+}
+#p05 .tl-year.show { opacity: 1; transform: none; }
+
+/* ── 時間軸：說明文字從右滑入 ── */
+#p05 .tl-desc {
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1), color .3s;
+}
+#p05 .tl-desc.show { opacity: 1; transform: none; }
+
+/* ── 時間軸 row hover ── */
+#p05 .tl-item {
+  transition: background .3s, padding-left .35s cubic-bezier(.16,1,.3,1);
+  cursor: default;
+  border-radius: 4px;
+}
+#p05 .tl-item:hover {
+  background: rgba(38,80,240,.07);
+  padding-left: 12px;
+}
+#p05 .tl-item:hover .tl-year {
+  letter-spacing: 3px;
+  color: #88aaff;
+}
+#p05 .tl-item:hover .tl-desc {
+  color: rgba(255,255,255,.9);
+}
+
+/* hover 其他 tl-item 淡出（JS 控制）*/
+
+/* ── h2 hover ── */
+#p05 h2 {
+  transition: letter-spacing .4s cubic-bezier(.16,1,.3,1), text-shadow .3s;
+  cursor: default;
+}
+#p05 h2:hover {
+  letter-spacing: .02em;
+  text-shadow: 0 0 50px rgba(255,255,255,.2);
+}
+
+/* ── label hover ── */
+#p05 .label {
+  transition: color .3s, letter-spacing .3s;
+  cursor: default;
+}
+#p05 .label:hover { color: rgba(255,255,255,.75); letter-spacing: 5px; }
+
+/* ── 台灣 block 條目 hover ── */
+#p05 .tw-block p {
+  transition: color .3s, transform .3s, padding-left .3s;
+  cursor: default;
+}
+#p05 .tw-block p:hover {
+  color: rgba(255,255,255,.9) !important;
+  padding-left: 8px;
+}
+
+/* ── tw-block 整體 ── */
+#p05 .tw-block {
+  border-left: 3px solid #2650f0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-left-width .3s;
+}
+#p05 .tw-block:hover { border-left-width: 5px; }
+
+/* ── 左欄 p hover ── */
+#p05 .col:first-child > p {
+  transition: color .3s;
+  cursor: default;
+}
+#p05 .col:first-child > p:hover { color: rgba(255,255,255,.9); }
+
+/* ── cursor 光暈 ── */
+#p05-glow {
+  position: absolute; inset: 0;
+  pointer-events: none; z-index: 0;
+  transition: background .3s;
+}
+#p05 { position: relative; overflow: hidden; }
+#p05 > * { position: relative; z-index: 1; }
+
+</style>
+
+<script id="p05-js">
+(function(){
+  var p05 = document.getElementById('p05');
+  if(!p05) return;
+
+  /* cursor 光暈 */
+  var glow = document.createElement('div');
+  glow.id = 'p05-glow';
+  p05.insertBefore(glow, p05.firstChild);
+  p05.addEventListener('mousemove', function(e){
+    var r = p05.getBoundingClientRect();
+    var x = ((e.clientX-r.left)/r.width*100).toFixed(1);
+    var y = ((e.clientY-r.top)/r.height*100).toFixed(1);
+    glow.style.background = 'radial-gradient(ellipse 45% 50% at '+x+'% '+y+'%, rgba(38,80,240,.12) 0%, transparent 70%)';
+  });
+  p05.addEventListener('mouseleave', function(){ glow.style.background=''; });
+
+  /* 進場：左欄元素 */
+  var leftEls = [
+    p05.querySelector('.page-num'),
+    p05.querySelector('.label'),
+    p05.querySelector('h2'),
+    p05.querySelector('.col p'),
+    p05.querySelector('.tw-block'),
+  ];
+  leftEls.forEach(function(el, i){
+    if(!el) return;
+    el.classList.add('p05-el');
+    el.style.transitionDelay = (i * 0.12) + 's';
+  });
+
+  /* 進場：時間軸各行 */
+  var items = p05.querySelectorAll('.tl-item');
+  items.forEach(function(item, i){
+    var yr = item.querySelector('.tl-year');
+    var ds = item.querySelector('.tl-desc');
+    var delay = (0.3 + i * 0.14) + 's';
+    if(yr){ yr.style.transitionDelay = delay; }
+    if(ds){ ds.style.transitionDelay = (0.3 + i * 0.14 + 0.08) + 's'; }
+  });
+
+  var triggered = false;
+  var obs = new IntersectionObserver(function(entries){
+    if(!entries[0].isIntersecting || triggered) return;
+    triggered = true;
+    p05.querySelectorAll('.p05-el').forEach(function(el){ el.classList.add('show'); });
+    p05.querySelectorAll('.tl-year, .tl-desc').forEach(function(el){ el.classList.add('show'); });
+  }, {threshold: 0.1});
+  obs.observe(p05);
+
+  /* tl-item hover：其他淡出 */
+  items.forEach(function(item){
+    item.addEventListener('mouseenter', function(){
+      items.forEach(function(o){ if(o !== item) o.style.opacity = '.35'; });
+    });
+    item.addEventListener('mouseleave', function(){
+      items.forEach(function(o){ o.style.opacity = ''; });
+    });
+  });
+})();
+</script>
+
+<style id="bulk-anim-css">
+
+/* ══ 通用進場 class ══ */
+.fade-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .85s cubic-bezier(.16,1,.3,1), transform .85s cubic-bezier(.16,1,.3,1);
+}
+.fade-up.show { opacity: 1; transform: none; }
+
+.fade-left {
+  opacity: 0;
+  transform: translateX(-28px);
+  transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);
+}
+.fade-left.show { opacity: 1; transform: none; }
+
+.fade-right {
+  opacity: 0;
+  transform: translateX(28px);
+  transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);
+}
+.fade-right.show { opacity: 1; transform: none; }
+
+/* ══ cursor 光暈 ══ */
+.page-glow {
+  position: absolute; inset: 0;
+  pointer-events: none; z-index: 0;
+  transition: background .25s;
+}
+
+/* ══ p03 數據格 ══ */
+#p03 [style*="grid-template-columns"] > div {
+  transition: transform .4s cubic-bezier(.16,1,.3,1), box-shadow .4s;
+  cursor: default;
+}
+#p03 [style*="grid-template-columns"] > div:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(38,80,240,.18);
+  z-index: 2;
+}
+#p03 .stat-num {
+  transition: transform .3s cubic-bezier(.16,1,.3,1), text-shadow .3s;
+  cursor: default;
+}
+#p03 .stat-num:hover {
+  transform: scale(1.06);
+  text-shadow: 0 0 30px rgba(38,80,240,.4);
+}
+#p03 h2 { transition: letter-spacing .4s, text-shadow .3s; cursor: default; }
+#p03 h2:hover { letter-spacing: .02em; }
+
+/* ══ p06 圖片 3D tilt（JS控制） ══ */
+#p06 [style*="width:60%"] {
+  transition: box-shadow .4s ease, transform .35s cubic-bezier(.16,1,.3,1);
+}
+#p06 [style*="width:60%"] img { transition: transform .6s cubic-bezier(.16,1,.3,1); }
+#p06 [style*="width:60%"]:hover img { transform: scale(1.04); }
+
+/* ══ p06 右欄條目 hover ══ */
+#p06 .tl-item {
+  transition: background .3s, padding-left .3s;
+  cursor: default; border-radius: 4px;
+}
+#p06 .tl-item:hover { background: rgba(38,80,240,.06); padding-left: 10px; }
+#p06 .tl-year { transition: color .3s, letter-spacing .3s; }
+#p06 .tl-item:hover .tl-year { color: #88aaff; letter-spacing: 3px; }
+#p06 h2 { transition: letter-spacing .4s, text-shadow .3s; cursor: default; }
+#p06 h2:hover { letter-spacing: .02em; text-shadow: 0 0 50px rgba(255,255,255,.15); }
+
+/* ══ p07 圖片 hover ══ */
+#p07 [style*="overflow:hidden;border-radius:2px"] {
+  transition: box-shadow .4s, transform .4s cubic-bezier(.16,1,.3,1);
+}
+#p07 [style*="overflow:hidden;border-radius:2px"]:hover {
+  box-shadow: 0 16px 40px rgba(38,80,240,.2);
+  transform: translateY(-4px);
+}
+#p07 [style*="overflow:hidden;border-radius:2px"] img { transition: transform .6s cubic-bezier(.16,1,.3,1); }
+#p07 [style*="overflow:hidden;border-radius:2px"]:hover img { transform: scale(1.05); }
+#p07 h2 { transition: letter-spacing .4s; cursor: default; }
+#p07 h2:hover { letter-spacing: .02em; }
+#p07 .tl-item { transition: background .3s, padding-left .3s; cursor: default; border-radius: 4px; }
+#p07 .tl-item:hover { background: rgba(38,80,240,.06); padding-left: 10px; }
+#p07 .tl-year { transition: color .3s, letter-spacing .3s; }
+#p07 .tl-item:hover .tl-year { color: #88aaff; letter-spacing: 3px; }
+
+/* ══ p08 圖片 hover ══ */
+#p08 img { transition: transform .5s cubic-bezier(.16,1,.3,1); }
+#p08 [style*="overflow:hidden"]:hover img { transform: scale(1.06); }
+#p08 h2 { transition: letter-spacing .4s; cursor: default; }
+#p08 h2:hover { letter-spacing: .02em; }
+#p08 .layer-item { transition: background .3s, padding-left .3s; cursor: default; border-radius: 4px; }
+#p08 .layer-item:hover { background: rgba(38,80,240,.05); padding-left: 8px; }
+#p08 .layer-num { transition: color .3s; }
+#p08 .layer-item:hover .layer-num { color: #2650f0; }
+
+/* ══ p09 圖片 3D tilt（JS控制） ══ */
+#p09 > .cols img {
+  transition: box-shadow .4s, transform .35s cubic-bezier(.16,1,.3,1);
+  display: block;
+}
+#p09 h2 { transition: letter-spacing .4s; cursor: default; }
+#p09 h2:hover { letter-spacing: .02em; }
+#p09 .tl-item { transition: background .3s, padding-left .3s; cursor: default; border-radius: 4px; }
+#p09 .tl-item:hover { background: rgba(38,80,240,.06); padding-left: 10px; }
+#p09 .tl-year { transition: color .3s, letter-spacing .3s; }
+#p09 .tl-item:hover .tl-year { color: #88aaff; letter-spacing: 3px; }
+#p09 .tl-desc { transition: color .3s; }
+#p09 .tl-item:hover .tl-desc { color: rgba(255,255,255,.9); }
+
+/* ══ p10 grid-cell hover ══ */
+#p10 .grid-cell {
+  transition: transform .4s cubic-bezier(.16,1,.3,1), box-shadow .4s, background .3s;
+  cursor: default;
+}
+#p10 .grid-cell:hover {
+  transform: translateY(-7px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(38,80,240,.1);
+  background: #E0D8CA !important;
+}
+#p10 .grid-cell [style*="font-size: 56px"] {
+  transition: color .4s, transform .4s cubic-bezier(.16,1,.3,1);
+}
+#p10 .grid-cell:hover [style*="font-size: 56px"] {
+  color: #2650f0 !important;
+  transform: scale(1.1);
+}
+#p10 h2 { transition: letter-spacing .4s; cursor: default; }
+#p10 h2:hover { letter-spacing: .02em; }
+/* hover 其他格淡出（JS控制）*/
+
+/* ══ p14 條目 hover ══ */
+#p14 .tl-item { transition: background .3s, padding-left .3s; cursor: default; border-radius:4px; }
+#p14 .tl-item:hover { background: rgba(38,80,240,.05); padding-left: 10px; }
+#p14 .tl-year { transition: color .3s, letter-spacing .3s; }
+#p14 .tl-item:hover .tl-year { color: #2650f0; letter-spacing: 3px; }
+#p14 h2 { transition: letter-spacing .4s; cursor: default; }
+#p14 h2:hover { letter-spacing: .02em; }
+#p14 .grid-cell {
+  transition: transform .4s cubic-bezier(.16,1,.3,1), box-shadow .4s, border-color .3s;
+  cursor: default;
+}
+#p14 .grid-cell:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 16px 40px rgba(38,80,240,.12);
+  border-color: #2650f0 !important;
+}
+#p14 .grid-cell h3 { transition: color .3s; }
+#p14 .grid-cell:hover h3 { color: #2650f0; }
+
+</style>
+
+<script id="bulk-anim-js">
+(function(){
+
+  /* ── 通用工具 ── */
+  function addGlow(page){
+    if(!page || page.style.position === '') page.style.position = 'relative';
+    page.style.overflow = 'hidden';
+    var glow = document.createElement('div');
+    glow.className = 'page-glow';
+    page.insertBefore(glow, page.firstChild);
+    // make children above glow
+    Array.from(page.children).forEach(function(c){
+      if(c !== glow && !c.style.zIndex) c.style.position='relative', c.style.zIndex='1';
+    });
+    page.addEventListener('mousemove', function(e){
+      var r = page.getBoundingClientRect();
+      var x = ((e.clientX-r.left)/r.width*100).toFixed(1);
+      var y = ((e.clientY-r.top)/r.height*100).toFixed(1);
+      glow.style.background = 'radial-gradient(ellipse 45% 50% at '+x+'% '+y+'%, rgba(38,80,240,.1) 0%, transparent 70%)';
+    });
+    page.addEventListener('mouseleave', function(){ glow.style.background=''; });
+  }
+
+  function observePage(page, els){
+    var triggered = false;
+    var obs = new IntersectionObserver(function(entries){
+      if(!entries[0].isIntersecting || triggered) return;
+      triggered = true;
+      els.forEach(function(el,i){
+        if(!el) return;
+        el.style.transitionDelay = (i*0.12)+'s';
+        el.classList.add('show');
+      });
+    }, {threshold:0.08});
+    obs.observe(page);
+  }
+
+  function fadeUp(el){ if(el) el.classList.add('fade-up'); return el; }
+  function fadeLeft(el){ if(el) el.classList.add('fade-left'); return el; }
+  function fadeRight(el){ if(el) el.classList.add('fade-right'); return el; }
+
+  function hoverFocusList(items){
+    items.forEach(function(item){
+      item.addEventListener('mouseenter', function(){
+        items.forEach(function(o){ if(o!==item) o.style.opacity='.35'; });
+      });
+      item.addEventListener('mouseleave', function(){
+        items.forEach(function(o){ o.style.opacity=''; });
+      });
+    });
+  }
+
+  function tiltImg(wrap){
+    if(!wrap) return;
+    wrap.addEventListener('mousemove', function(e){
+      var r = wrap.getBoundingClientRect();
+      var x = (e.clientX-r.left-r.width/2)/r.width;
+      var y = (e.clientY-r.top-r.height/2)/r.height;
+      wrap.style.transform = 'perspective(700px) rotateY('+(x*14)+'deg) rotateX('+(-y*10)+'deg) translateY(-4px) scale(1.02)';
+      wrap.style.boxShadow = '0 20px 50px rgba(38,80,240,.18)';
+    });
+    wrap.addEventListener('mouseleave', function(){
+      wrap.style.transform=''; wrap.style.boxShadow='';
+    });
+  }
+
+  /* ── p03 ── */
+  var p03 = document.getElementById('p03');
+  if(p03){
+    addGlow(p03);
+    var els03 = [p03.querySelector('.page-num'), p03.querySelector('.label'), p03.querySelector('h2')];
+    var cells03 = Array.from(p03.querySelectorAll('[style*="grid-template-columns"] > div'));
+    cells03.forEach(function(c,i){ c.classList.add('fade-up'); c.dataset.delay=((i*0.15)+0.3)+'s'; });
+    observePage(p03, els03.map(fadeUp).concat(cells03));
+    hoverFocusList(cells03);
+  }
+
+  /* ── p06 ── */
+  var p06 = document.getElementById('p06');
+  if(p06){
+    addGlow(p06);
+    var img06 = p06.querySelector('[style*="width:60%"]');
+    tiltImg(img06);
+    var leftEls06 = [p06.querySelector('.page-num'), p06.querySelector('.label'), p06.querySelector('h2'), p06.querySelector('p')];
+    var items06 = Array.from(p06.querySelectorAll('.tl-item'));
+    observePage(p06, leftEls06.map(fadeUp).concat(items06.map(fadeRight)));
+    hoverFocusList(items06);
+  }
+
+  /* ── p07 ── */
+  var p07 = document.getElementById('p07');
+  if(p07){
+    addGlow(p07);
+    var leftEls07 = [p07.querySelector('.page-num'), p07.querySelector('.label'), p07.querySelector('h2')];
+    var items07 = Array.from(p07.querySelectorAll('.tl-item'));
+    observePage(p07, leftEls07.map(fadeUp).concat(items07.map(fadeRight)));
+    hoverFocusList(items07);
+  }
+
+  /* ── p08 ── */
+  var p08 = document.getElementById('p08');
+  if(p08){
+    addGlow(p08);
+    var leftEls08 = [p08.querySelector('.page-num'), p08.querySelector('.label'), p08.querySelector('h2')];
+    var layers08 = Array.from(p08.querySelectorAll('.layer-item'));
+    observePage(p08, leftEls08.map(fadeUp).concat(layers08.map(fadeLeft)));
+    hoverFocusList(layers08);
+  }
+
+  /* ── p09 ── */
+  var p09 = document.getElementById('p09');
+  if(p09){
+    addGlow(p09);
+    var imgWrap09 = p09.querySelector('[style*="flex:1.1"]');
+    if(imgWrap09) tiltImg(imgWrap09);
+    var leftEls09 = [p09.querySelector('.page-num'), p09.querySelector('.label'), p09.querySelector('h2'), p09.querySelector('p')];
+    var items09 = Array.from(p09.querySelectorAll('.tl-item'));
+    observePage(p09, leftEls09.map(fadeUp).concat(items09.map(fadeRight)));
+    hoverFocusList(items09);
+  }
+
+  /* ── p10 ── */
+  var p10 = document.getElementById('p10');
+  if(p10){
+    addGlow(p10);
+    var topEls10 = [p10.querySelector('.page-num'), p10.querySelector('.label'), p10.querySelector('h2'), p10.querySelector('p')];
+    var cells10 = Array.from(p10.querySelectorAll('.grid-cell'));
+    observePage(p10, topEls10.map(fadeUp).concat(cells10.map(fadeUp)));
+    hoverFocusList(cells10);
+  }
+
+  /* ── p14 ── */
+  var p14 = document.getElementById('p14');
+  if(p14){
+    addGlow(p14);
+    var topEls14 = [p14.querySelector('.page-num'), p14.querySelector('.label'), p14.querySelector('h2'), p14.querySelector('p')];
+    var items14 = Array.from(p14.querySelectorAll('.tl-item'));
+    var cells14 = Array.from(p14.querySelectorAll('.grid-cell'));
+    observePage(p14, topEls14.map(fadeUp).concat(items14.map(fadeLeft)).concat(cells14.map(fadeUp)));
+    hoverFocusList(cells14);
+  }
+
+})();
+</script>
+
+<style id="p14-extra-css">
+
+/* ── 進場 ── */
+#p14 .p14-el {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);
+}
+#p14 .p14-el.show { opacity: 1; transform: none; }
+
+/* ── cursor 光暈 ── */
+#p14-glow {
+  position:absolute; inset:0; pointer-events:none; z-index:0;
+  transition: background .25s;
+}
+#p14 { position:relative; overflow:hidden; }
+#p14 > * { position:relative; z-index:1; }
+
+/* ── 巢狀框：layer pulse 動畫 ── */
+@keyframes p14-pulse-outer {
+  0%,100% { box-shadow: 0 0 0 0 rgba(180,170,160,0); }
+  50%      { box-shadow: 0 0 0 6px rgba(180,170,160,.15); }
+}
+@keyframes p14-pulse-mid {
+  0%,100% { box-shadow: 0 0 0 0 rgba(38,80,240,0); }
+  50%      { box-shadow: 0 0 0 8px rgba(38,80,240,.15); }
+}
+@keyframes p14-pulse-inner {
+  0%,100% { box-shadow: 0 0 0 0 rgba(100,120,140,0); }
+  50%      { box-shadow: 0 0 0 6px rgba(100,120,140,.12); }
+}
+@keyframes p14-pulse-me {
+  0%,100% { box-shadow: 0 0 0 0 rgba(38,80,240,.5); transform: scale(1); }
+  50%      { box-shadow: 0 0 0 14px rgba(38,80,240,0); transform: scale(1.03); }
+}
+
+/* 外框 */
+#p14 [style*="border:1px solid #D8D0C4;padding:36px"] {
+  animation: p14-pulse-outer 4s ease-in-out infinite;
+  transition: box-shadow .4s, transform .4s cubic-bezier(.16,1,.3,1);
+  cursor: default;
+}
+#p14 [style*="border:1px solid #D8D0C4;padding:36px"]:hover {
+  transform: scale(1.01);
+  box-shadow: 0 12px 40px rgba(38,80,240,.1) !important;
+}
+
+/* 藍框（心理層）*/
+#p14 [style*="border:1.5px solid #2650f0;padding:24px"] {
+  animation: p14-pulse-mid 3.5s ease-in-out infinite .5s;
+  transition: box-shadow .4s, background .3s;
+  cursor: default;
+}
+#p14 [style*="border:1.5px solid #2650f0;padding:24px"]:hover {
+  background: rgba(38,80,240,.04);
+  box-shadow: 0 0 30px rgba(38,80,240,.2) !important;
+}
+
+/* 灰框（物理層）*/
+#p14 [style*="border:1.5px solid #9a9088;padding:20px"] {
+  animation: p14-pulse-inner 3s ease-in-out infinite 1s;
+  transition: border-color .3s, box-shadow .3s;
+  cursor: default;
+}
+#p14 [style*="border:1.5px solid #9a9088;padding:20px"]:hover {
+  border-color: #2650f0 !important;
+  box-shadow: 0 0 20px rgba(38,80,240,.15) !important;
+}
+
+/* 「我」按鈕 */
+#p14 [style*="background:#2650f0;padding:16px"] {
+  animation: p14-pulse-me 2s ease-in-out infinite;
+  transition: transform .3s cubic-bezier(.16,1,.3,1), letter-spacing .3s;
+  cursor: default;
+}
+#p14 [style*="background:#2650f0;padding:16px"]:hover {
+  transform: scale(1.08) !important;
+  letter-spacing: .15em;
+}
+
+/* ── 右欄條目 ── */
+#p14 [style*="display:flex;gap:20px;align-items:flex-start;padding:20px 0"] {
+  transition: background .3s, padding-left .35s cubic-bezier(.16,1,.3,1), transform .35s;
+  cursor: default;
+  border-radius: 4px;
+}
+#p14 [style*="display:flex;gap:20px;align-items:flex-start;padding:20px 0"]:hover {
+  background: rgba(38,80,240,.05);
+  padding-left: 10px !important;
+}
+
+/* emoji bounce */
+@keyframes p14-emoji {
+  0%   { transform: scale(1) rotate(0); }
+  35%  { transform: scale(1.4) rotate(-12deg); }
+  65%  { transform: scale(1.2) rotate(8deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+#p14 [style*="font-size:24px;flex-shrink:0"] {
+  display: inline-block;
+  transform-origin: center;
+  transition: transform .3s;
+}
+#p14 [style*="display:flex;gap:20px;align-items:flex-start;padding:20px 0"]:hover [style*="font-size:24px;flex-shrink:0"] {
+  animation: p14-emoji .55s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+/* 條目標題變藍 */
+#p14 [style*="font-weight:700;font-size:16px"] {
+  transition: color .3s, letter-spacing .3s;
+}
+#p14 [style*="display:flex;gap:20px;align-items:flex-start;padding:20px 0"]:hover [style*="font-weight:700;font-size:16px"] {
+  color: #2650f0 !important;
+  letter-spacing: .02em;
+}
+
+/* 條目說明文字 */
+#p14 [style*="display:flex;gap:20px;align-items:flex-start;padding:20px 0"] p {
+  transition: color .3s;
+}
+#p14 [style*="display:flex;gap:20px;align-items:flex-start;padding:20px 0"]:hover p {
+  color: #3a3028 !important;
+}
+
+/* ── 引言 hover ── */
+#p14 blockquote {
+  transition: padding-left .3s, border-left-width .3s, color .3s;
+}
+#p14 blockquote:hover {
+  padding-left: 36px;
+  border-left-width: 5px;
+  color: #1a1510;
+}
+
+/* ── 最後一句 hover ── */
+#p14 p[style*="font-style:italic"],
+#p14 p[style*="font-style: italic"] {
+  transition: color .3s, transform .3s;
+  cursor: default;
+}
+#p14 p[style*="font-style:italic"]:hover,
+#p14 p[style*="font-style: italic"]:hover {
+  color: #1a1510 !important;
+  transform: translateX(6px);
+}
+
+/* ── h2 hover ── */
+#p14 h2 {
+  transition: letter-spacing .4s cubic-bezier(.16,1,.3,1);
+  cursor: default;
+}
+#p14 h2:hover { letter-spacing: .02em; }
+
+/* ── 副標 hover ── */
+#p14 p[style*="font-size:18px"] {
+  transition: color .3s, letter-spacing .3s;
+  cursor: default;
+}
+#p14 p[style*="font-size:18px"]:hover {
+  color: #1a1510 !important;
+  letter-spacing: .02em;
+}
+
+</style>
+
+<script id="p14-extra-js">
+(function(){
+  var p14 = document.getElementById('p14');
+  if(!p14) return;
+
+  /* cursor 光暈 */
+  var glow = document.createElement('div');
+  glow.id = 'p14-glow';
+  p14.insertBefore(glow, p14.firstChild);
+  p14.addEventListener('mousemove', function(e){
+    var r = p14.getBoundingClientRect();
+    var x = ((e.clientX-r.left)/r.width*100).toFixed(1);
+    var y = ((e.clientY-r.top)/r.height*100).toFixed(1);
+    glow.style.background = 'radial-gradient(ellipse 45% 50% at '+x+'% '+y+'%, rgba(38,80,240,.08) 0%, transparent 70%)';
+  });
+  p14.addEventListener('mouseleave', function(){ glow.style.background=''; });
+
+  /* 進場 */
+  var els = [
+    p14.querySelector('.page-num'),
+    p14.querySelector('.label'),
+    p14.querySelector('h2'),
+    p14.querySelector('p[style*="font-size:18px"]'),
+    p14.querySelector('.col:first-child'),
+    p14.querySelector('.col:last-child'),
+  ];
+  els.forEach(function(el, i){
+    if(!el) return;
+    el.classList.add('p14-el');
+    el.style.transitionDelay = (i * 0.13) + 's';
+  });
+
+  var triggered = false;
+  var obs = new IntersectionObserver(function(entries){
+    if(!entries[0].isIntersecting || triggered) return;
+    triggered = true;
+    p14.querySelectorAll('.p14-el').forEach(function(el){ el.classList.add('show'); });
+  }, {threshold: 0.1});
+  obs.observe(p14);
+
+  /* 右欄條目 hover：其他淡出 */
+  var rows = p14.querySelectorAll('[style*="display:flex;gap:20px;align-items:flex-start;padding:20px 0"]');
+  rows.forEach(function(row){
+    row.addEventListener('mouseenter', function(){
+      rows.forEach(function(r){ if(r!==row) r.style.opacity='.35'; });
+    });
+    row.addEventListener('mouseleave', function(){
+      rows.forEach(function(r){ r.style.opacity=''; });
+    });
+  });
+
+  /* 「我」按鈕點擊漣漪 */
+  var meBtn = p14.querySelector('[style*="background:#2650f0;padding:16px"]');
+  if(meBtn){
+    meBtn.addEventListener('click', function(){
+      meBtn.style.transition = 'transform .1s';
+      meBtn.style.transform = 'scale(.92)';
+      setTimeout(function(){ meBtn.style.transform = ''; }, 120);
+    });
+  }
+})();
+</script>
+
+<style id="extra-anim-css">
+
+/* ── 深色頁 aurora（排除已有動態的 p01 p02 p16）── */
+.page.dark:not(#p01):not(#p02):not(#p16) {
+  position: relative;
+  overflow: hidden;
+}
+@keyframes extra-aurora {
+  0%,100% { transform: translate(0,0) scale(1); opacity:.07; }
+  50%      { transform: translate(50px,-40px) scale(1.15); opacity:.13; }
+}
+.page.dark:not(#p01):not(#p02):not(#p16)::before {
+  content:'';
+  position:absolute; width:70vw; height:70vh;
+  top:5%; left:-10%;
+  background: radial-gradient(ellipse, rgba(38,80,240,.25) 0%, transparent 70%);
+  pointer-events:none; z-index:0;
+  animation: extra-aurora 10s ease-in-out infinite;
+}
+.page.dark:not(#p01):not(#p02):not(#p16) > * { position:relative; z-index:1; }
+
+/* ── P04 region cards ── */
+#p04 [style*="grid-template-rows:1fr 1fr"] {
+  transition: transform .45s cubic-bezier(.16,1,.3,1), box-shadow .45s ease;
+  cursor: pointer;
+}
+#p04 [style*="grid-template-rows:1fr 1fr"]:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 28px 60px rgba(0,0,0,.18);
+  z-index: 2;
+}
+#p04 [style*="grid-template-rows:1fr 1fr"] img {
+  transition: transform .6s cubic-bezier(.16,1,.3,1), filter .6s;
+}
+#p04 [style*="grid-template-rows:1fr 1fr"]:hover img {
+  transform: scale(1.08);
+  filter: brightness(1.06) saturate(1.12);
+}
+#p04 [style*="font-size:13px;font-weight:700;color:#1a1510"] {
+  transition: color .3s;
+}
+#p04 [style*="grid-template-rows:1fr 1fr"]:hover [style*="font-size:13px;font-weight:700"] {
+  color: #2650f0 !important;
+}
+
+/* P04 card stagger 進場 */
+#p04 [style*="grid-template-rows:1fr 1fr"] {
+  opacity: 0;
+  transform: translateY(28px);
+}
+#p04 [style*="grid-template-rows:1fr 1fr"].card-vis {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1), box-shadow .45s ease;
+}
+#p04 [style*="grid-template-rows:1fr 1fr"].card-vis:hover {
+  transform: translateY(-8px) scale(1.02);
+}
+
+/* ── P02 stat 列 hover ── */
+#p02 [style*="min-height:110px"] {
+  transition: transform .3s cubic-bezier(.16,1,.3,1);
+  cursor: default;
+}
+#p02 [style*="min-height:110px"]:hover {
+  transform: translateX(10px);
+  box-shadow: inset 3px 0 0 #2650f0;
+}
+#p02 [style*="min-height:110px"] .stat-num {
+  transition: letter-spacing .4s cubic-bezier(.16,1,.3,1);
+}
+#p02 [style*="min-height:110px"]:hover .stat-num {
+  letter-spacing: .05em;
+}
+
+/* ── P06 demo 格子：hover 對方變暗 ── */
+#p10 .grid-cell [style*="display:grid;grid-template-columns:1fr 1fr"] > div {
+  transition: filter .35s ease, transform .4s cubic-bezier(.16,1,.3,1);
+}
+
+/* ── tl-year hover ── */
+.tl-year {
+  transition: color .3s, transform .35s cubic-bezier(.16,1,.3,1) !important;
+  display: inline-block;
+}
+.tl-item:hover .tl-year {
+  transform: scale(1.2) translateX(6px) !important;
+  color: #2650f0;
+}
+
+/* ── cite hover ── */
+.cite {
+  transition: color .3s, letter-spacing .3s;
+  cursor: default;
+}
+.cite:hover {
+  color: #2650f0 !important;
+  letter-spacing: .8px;
+}
+a.cite {
+  display: block;
+  text-decoration: none;
+  cursor: pointer;
+}
+a.cite:hover {
+  text-decoration: underline dotted;
+}
+
+/* ── page-num hover（所有頁面）── */
+.page-num {
+  transition: letter-spacing .4s ease, color .3s !important;
+  cursor: default;
+}
+.page-num:hover {
+  letter-spacing: 6px !important;
+  color: #2650f0 !important;
+}
+
+/* ── label 進場動畫 ── */
+@keyframes label-sweep {
+  from { opacity:0; letter-spacing: 10px; }
+  to   { opacity:1; letter-spacing: 4px; }
+}
+.label.visible { animation: label-sweep .7s cubic-bezier(.16,1,.3,1) both; }
+
+/* ── section 進入時標題掃光 ── */
+@keyframes h2-shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+h2.shimmer-active .mask-inner {
+  background: linear-gradient(90deg, #1a1510 40%, #2650f0 50%, #1a1510 60%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: h2-shimmer 1.2s ease forwards;
+}
+.page.dark h2.shimmer-active .mask-inner {
+  background: linear-gradient(90deg, #fff 40%, #2650f0 50%, #fff 60%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: h2-shimmer 1.2s ease forwards;
+}
+
+/* ── P05 Gaga 封面圖進場 ── */
+#p09 [style*="flex:1.1"] {
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1);
+}
+#p09 [style*="flex:1.1"].img-vis {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ── P07 心理學數字 pulse ── */
+@keyframes num-pulse {
+  0%,100% { opacity:.18; }
+  50%      { opacity:.32; }
+}
+#p07 .grid-cell > div:first-child {
+  animation: num-pulse 3s ease-in-out infinite;
+}
+#p07 .grid-cell:hover > div:first-child {
+  animation: none;
+  opacity: .5;
+  color: #2650f0 !important;
+  transition: color .3s, opacity .3s;
+}
+
+</style>
+
+<script id="extra-anim-js">
+(function(){
+
+  /* P04 cards 交錯進場 */
+  var cards = Array.from(document.querySelectorAll('#p04 [style*="grid-template-rows:1fr 1fr"]'));
+  if(cards.length){
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          var idx = cards.indexOf(e.target);
+          setTimeout(function(){ e.target.classList.add('card-vis'); }, idx * 130);
+          cio.unobserve(e.target);
+        }
+      });
+    },{threshold:.08});
+    cards.forEach(function(c){ cio.observe(c); });
+  }
+
+  /* P05 Gaga 封面進場 */
+  var gagaImg = document.querySelector('#p09 [style*="flex:1.1"]');
+  if(gagaImg){
+    new IntersectionObserver(function(e,o){
+      if(e[0].isIntersecting){ gagaImg.classList.add('img-vis'); o.unobserve(gagaImg); }
+    },{threshold:.15}).observe(gagaImg);
+  }
+
+  /* h2 掃光：頁面進入時觸發一次 */
+  document.querySelectorAll('h2').forEach(function(el){
+    new IntersectionObserver(function(e,o){
+      if(e[0].isIntersecting){
+        el.classList.add('shimmer-active');
+        o.unobserve(el);
+      }
+    },{threshold:.3}).observe(el);
+  });
+
+  /* 滑鼠視差：P02, P04, P07 的 h2 */
+  ['p02','p04','p07'].forEach(function(id){
+    var sec = document.getElementById(id);
+    if(!sec) return;
+    var h2 = sec.querySelector('h2');
+    if(!h2) return;
+    sec.addEventListener('mousemove',function(e){
+      var r = sec.getBoundingClientRect();
+      var x = (e.clientX - r.left - r.width/2) / r.width;
+      var y = (e.clientY - r.top - r.height/2) / r.height;
+      h2.style.transform = 'translate('+(x*14)+'px,'+(y*8)+'px)';
+    });
+    sec.addEventListener('mouseleave',function(){ h2.style.transform = ''; });
+  });
+
+  /* P06 demo 格子：hover 一邊，另一邊變暗 */
+  document.querySelectorAll('#p10 .grid-cell').forEach(function(cell){
+    var panels = cell.querySelectorAll('[style*="display:grid;grid-template-columns:1fr 1fr"] > div');
+    if(panels.length < 2) return;
+    panels.forEach(function(p, i){
+      p.addEventListener('mouseenter',function(){
+        panels[i===0?1:0].style.filter = 'brightness(.55) saturate(.4)';
+      });
+      p.addEventListener('mouseleave',function(){
+        panels.forEach(function(pp){ pp.style.filter = ''; });
+      });
+    });
+  });
+
+  /* P07 grid-cell：hover 時數字變藍 */
+  document.querySelectorAll('#p07 .grid-cell').forEach(function(cell){
+    var num = cell.querySelector('div:first-child');
+    if(!num) return;
+    cell.addEventListener('mouseenter',function(){
+      num.style.color = '#2650f0';
+      num.style.opacity = '.55';
+    });
+    cell.addEventListener('mouseleave',function(){
+      num.style.color = '';
+      num.style.opacity = '';
+    });
+  });
+
+  /* 時間軸數字 hover 放大（JS 補強 CSS transition） */
+  document.querySelectorAll('.tl-item').forEach(function(item){
+    var yr = item.querySelector('.tl-year');
+    if(!yr) return;
+    item.addEventListener('mouseenter',function(){ yr.style.transform='scale(1.2) translateX(6px)'; yr.style.color='#2650f0'; });
+    item.addEventListener('mouseleave',function(){ yr.style.transform=''; yr.style.color=''; });
+  });
+
+})();
+</script>
+
+
+<style id="cover-reveal-css">
+.crw {
+  position: relative !important;
+  overflow: hidden !important;
+  cursor: pointer !important;
+}
+.crw-hint {
+  position: absolute;
+  bottom: 7px; right: 8px;
+  font-size: 9px; letter-spacing: 1.5px;
+  padding: 3px 8px;
+  background: rgba(0,0,0,.45);
+  color: rgba(255,255,255,.65);
+  pointer-events: none;
+  z-index: 4;
+  transition: opacity .25s;
+  white-space: nowrap;
+}
+.crw.light-panel .crw-hint {
+  background: rgba(255,255,255,.55);
+  color: rgba(0,0,0,.55);
+}
+.crw-overlay {
+  position: absolute;
+  inset: 0; z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .45s cubic-bezier(.16,1,.3,1);
+}
+.crw-overlay img {
+  width: 100%; height: 100%;
+  object-fit: contain; object-position: center;
+  display: block;
+}
+.crw.open .crw-overlay { opacity: 1; pointer-events: auto; }
+.crw.open .crw-hint { content: '✕ 關閉'; }
+</style>
+
+<script id="cover-reveal-js">
+(function(){
+  var p10 = document.getElementById('p10');
+  if(!p10) return;
+
+  /* 圖片對應：[cell index][panel index] */
+  var covers = [
+    ['miroh.jpg',           'sparkling-blue.jpg'],
+    ['metallica-black.jpg', 'newjeans.jpg'      ],
+    ['sour.jpg',            'guts.jpg'          ]
+  ];
+
+  /* 封面主色背景（避免黑邊）*/
+  var coverBg = {
+    'miroh.jpg':            '#0a0a14',
+    'sparkling-blue.jpg':   '#a8d0ec',
+    'metallica-black.jpg':  '#0a0a0a',
+    'newjeans.jpg':         '#b8cce0',
+    'sour.jpg':             '#b090b0',
+    'guts.jpg':             '#180828'
+  };
+
+  var lightBgs = ['#d8b4d0','#ede8df','#c9a8c4','#c8c0b4'];
+
+  var cells = Array.from(p10.querySelectorAll('.grid-cell'));
+  cells.forEach(function(cell, ci){
+    if(!covers[ci]) return;
+
+    /* 找 height:180px 的 demo 容器 */
+    var demo = null;
+    cell.querySelectorAll('div').forEach(function(d){
+      if(d.style.height === '180px') demo = d;
+    });
+    if(!demo) return;
+
+    var panels = Array.from(demo.children);
+    panels.forEach(function(panel, pi){
+      var src = covers[ci][pi];
+      if(!src) return;
+
+      panel.classList.add('crw');
+
+      /* 判斷是否淺色背景 */
+      var bg = panel.style.background || panel.style.backgroundColor || '';
+      if(lightBgs.some(function(c){ return bg.indexOf(c) !== -1; })){
+        panel.classList.add('light-panel');
+      }
+
+      /* 提示標籤 */
+      var hint = document.createElement('div');
+      hint.className = 'crw-hint';
+      hint.textContent = '查看封面';
+      panel.appendChild(hint);
+
+      /* 圖片遮罩 */
+      var overlay = document.createElement('div');
+      overlay.className = 'crw-overlay';
+      overlay.style.background = coverBg[src] || '#0a0a0a';
+      var img = document.createElement('img');
+      img.src = src;
+      overlay.appendChild(img);
+      panel.appendChild(overlay);
+
+      /* 點擊切換 */
+      panel.addEventListener('click', function(){
+        var isOpen = panel.classList.toggle('open');
+        hint.textContent = isOpen ? '✕ 關閉' : '查看封面';
+      });
+    });
+  });
+})();
+</script>
+
+<!-- ══════════════════════════════════════════
+     EXTRA ANIMATIONS: parallax + hover + P02
+══════════════════════════════════════════ -->
+<style id="extra-anim-css">
+
+/* ── 視差層 ── */
+.parallax-bg {
+  will-change: transform;
+  transition: transform .05s linear;
+}
+
+/* ── 增強 hover：卡片光暈邊框 ── */
+.grid-cell {
+  border: 1px solid transparent;
+  transition: opacity .6s cubic-bezier(.16,1,.3,1),
+              transform .6s cubic-bezier(.16,1,.3,1),
+              box-shadow .35s ease,
+              border-color .35s ease !important;
+}
+.grid-cell:hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 16px 48px rgba(38,80,240,.18), 0 0 0 1px rgba(38,80,240,.25) !important;
+  border-color: rgba(38,80,240,.3) !important;
+}
+
+/* ── 增強 hover：圖片縮放 ── */
+#p09 img, #p04 img {
+  transition: transform .6s cubic-bezier(.16,1,.3,1), filter .6s ease;
+}
+#p09 img:hover {
+  transform: scale(1.03);
+  filter: brightness(1.08);
+}
+#p04 .tl-item img {
+  transition: transform .5s ease;
+}
+
+/* ── 增強 hover：h2 底線掃光（用 mask-inner 做，不動 h2 本身）── */
+.mask-inner {
+  position: relative;
+}
+.mask-inner::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -4px;
+  width: 0; height: 2px;
+  background: #2650f0;
+  transition: width .5s cubic-bezier(.16,1,.3,1);
+}
+h2:hover .mask-inner::after { width: 100%; }
+
+/* ── P02 研究項目滑入 ── */
+.p02-research-item {
+  opacity: 0;
+  transform: translateX(32px);
+  transition: opacity .7s cubic-bezier(.16,1,.3,1),
+              transform .7s cubic-bezier(.16,1,.3,1);
+}
+.p02-research-item.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── P02 研究標題打字效果容器 ── */
+.p02-title-wrap { display: inline-block; }
+
+/* ── tl-item hover 光條 ── */
+.tl-item {
+  position: relative;
+  overflow: hidden;
+  transition: opacity .7s cubic-bezier(.16,1,.3,1),
+              transform .7s cubic-bezier(.16,1,.3,1),
+              background .25s !important;
+}
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 0;
+  background: rgba(38,80,240,.07);
+  transition: width .4s ease;
+}
+.tl-item:hover::before { width: 100%; }
+
+/* ── 卡片（P04）hover 光暈 ── */
+#p04 [style*="grid-template-columns:180px"] {
+  transition: box-shadow .35s ease, transform .35s ease;
+}
+#p04 [style*="grid-template-columns:180px"]:hover {
+  box-shadow: 0 8px 32px rgba(38,80,240,.14);
+  transform: translateY(-3px);
+}
+
+</style>
+
+<script id="extra-anim-js">
+(function(){
+"use strict";
+
+/* ════════════════════════════════════
+   1. SCROLL PARALLAX
+   ════════════════════════════════════ */
+var pages = Array.from(document.querySelectorAll('section.page'));
+
+// 各頁的視差目標：背景、大標題、內容塊
+function getParallaxTargets(page) {
+  return {
+    bg:      page,           // 背景 (背景圖位移)
+    h1:      page.querySelector('h1'),
+    h2:      page.querySelector('h2'),
+    content: page.querySelector('.cols, .grid-3, .grid-2')
+  };
+}
+
+function applyParallax() {
+  var scrollY = window.scrollY;
+  var winH    = window.innerHeight;
+
+  pages.forEach(function(page) {
+    var rect     = page.getBoundingClientRect();
+    var progress = (winH / 2 - rect.top) / (winH + rect.height); // -0.5 ~ 0.5
+
+    // 背景圖視差：僅限有 background-image 的暗頁
+    if (page.classList.contains('dark')) {
+      var bgShift = progress * 60;
+      page.style.backgroundPositionY = 'calc(center + ' + bgShift + 'px)';
+    }
+
+  });
+}
+
+window.addEventListener('scroll', applyParallax, { passive: true });
+applyParallax();
+
+
+/* ════════════════════════════════════
+   2. P02 研究項目：滑入 + 標題打字
+   ════════════════════════════════════ */
+var p02 = document.getElementById('p02');
+if (p02) {
+  var items = p02.querySelectorAll('[style*="border-bottom:1px solid rgba(255,255,255,.08)"], #p02 [style*="flex:1"][style*="padding:24px"]');
+
+  // 更穩定的選法：直接抓右欄所有 flex:1 的 div
+  var rightCol = p02.querySelector('.col:last-child');
+  if (rightCol) {
+    // 只選直接包含研究內容的三個 flex:1 div（排除外層容器）
+    var researchItems = Array.from(rightCol.querySelectorAll('[style*="flex:1"][style*="padding:24px"]'));
+
+    researchItems.forEach(function(item, i) {
+      item.classList.add('p02-research-item');
+      item.style.transitionDelay = (i * 0.18) + 's';
+    });
+
+    var p02obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (!e.isIntersecting) return;
+        researchItems.forEach(function(item) {
+          item.classList.add('visible');
+        });
+        p02obs.unobserve(e.target);
+      });
+    }, { threshold: 0.1 });
+
+    p02obs.observe(rightCol);
+  }
+}
+
+
+/* ════════════════════════════════════
+   3. 增強 HOVER：圖片磁性跟隨
+   ════════════════════════════════════ */
+document.querySelectorAll('#p09 .cols > div:first-child img').forEach(function(img) {
+  var wrap = img.parentElement;
+  wrap.style.overflow = 'hidden';
+  wrap.addEventListener('mousemove', function(e) {
+    var r  = wrap.getBoundingClientRect();
+    var x  = (e.clientX - r.left  - r.width  / 2) / r.width;
+    var y  = (e.clientY - r.top   - r.height / 2) / r.height;
+    img.style.transform = 'scale(1.06) translate(' + (x * 12) + 'px,' + (y * 8) + 'px)';
+    img.style.filter    = 'brightness(1.06)';
+  });
+  wrap.addEventListener('mouseleave', function() {
+    img.style.transform = '';
+    img.style.filter    = '';
+  });
+});
+
+
+/* ════════════════════════════════════
+   4. GRID-CELL 磁性 tilt hover
+   ════════════════════════════════════ */
+document.querySelectorAll('.grid-cell').forEach(function(cell) {
+  cell.addEventListener('mousemove', function(e) {
+    var r  = cell.getBoundingClientRect();
+    var x  = (e.clientX - r.left  - r.width  / 2) / (r.width  / 2);
+    var y  = (e.clientY - r.top   - r.height / 2) / (r.height / 2);
+    cell.style.transform = 'translateY(-6px) rotateX(' + (-y * 4) + 'deg) rotateY(' + (x * 4) + 'deg)';
+    cell.style.transition = 'box-shadow .35s ease, border-color .35s ease, transform .1s ease';
+  });
+  cell.addEventListener('mouseleave', function() {
+    cell.style.transform = '';
+    cell.style.transition = '';
+  });
+});
+
+})();
+</script>
+
+</body>
+</html>
